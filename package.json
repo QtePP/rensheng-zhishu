@@ -1,0 +1,15 @@
+{
+  "name": "rensheng-zhishu-if",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "《人生之书——如果》—— 一个可离线运行的单文件 H5 人生模拟游戏",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/life.test.mjs tests/instances.test.mjs",
+    "simulate": "node scripts/simulate.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

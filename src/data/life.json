@@ -1,0 +1,4391 @@
+{
+  "schema": 2,
+  "title": "如果",
+  "subtitle": "小狮日记 · 人生之书",
+  "canon": {
+    "protagonist": "小狮",
+    "birth": 1985,
+    "hometown": "广东东莞",
+    "span": "1985—2026",
+    "world": "东莞在珠江口东岸，虎门的海风、工厂的汽笛和龙舟鼓是这座城的符号。1985 年你出生在这里；2003 年你十八岁，手里有一张志愿表。此后的每一次选择，都会把你推向另一条时间线。",
+    "people": [
+      {
+        "name": "小狮",
+        "role": "你。1985 年出生在广东东莞。名字是妈妈起的，她说狮子不怕路远。"
+      },
+      {
+        "name": "妈妈",
+        "role": "在镇上的小学教书。她最常说的一句话是：稳定就好。"
+      },
+      {
+        "name": "爸爸",
+        "role": "在虎门新湾渔港修船，话不多。他希望你离家近一点，但又说随你。"
+      },
+      {
+        "name": "阿远",
+        "role": "大学时和你在一起的人。你们一起吃过很多顿食堂，也一起想过很多个以后。"
+      },
+      {
+        "name": "老周",
+        "role": "你第一份工作的主管。他教你写周报，也教你什么时候该走。"
+      },
+      {
+        "name": "小满",
+        "role": "东莞的发小。每次你回家，都是他骑摩托来接你。"
+      }
+    ]
+  },
+  "themes": [
+    {
+      "id": "money",
+      "label": "钱"
+    },
+    {
+      "id": "freedom",
+      "label": "自由"
+    },
+    {
+      "id": "love",
+      "label": "爱"
+    },
+    {
+      "id": "home",
+      "label": "家"
+    },
+    {
+      "id": "self",
+      "label": "自己"
+    }
+  ],
+  "costs": [
+    {
+      "id": "health",
+      "label": "身体"
+    },
+    {
+      "id": "love",
+      "label": "关系"
+    },
+    {
+      "id": "freedom",
+      "label": "自由"
+    },
+    {
+      "id": "parents",
+      "label": "亲情"
+    },
+    {
+      "id": "money",
+      "label": "钱"
+    },
+    {
+      "id": "regret",
+      "label": "遗憾"
+    },
+    {
+      "id": "none",
+      "label": "圆满"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "volunteer",
+      "kind": "life",
+      "age": 18,
+      "year": 2003,
+      "title": "志愿表",
+      "era": {
+        "source": "网吧",
+        "hot": [
+          "非典",
+          "神舟五号",
+          "QQ"
+        ]
+      },
+      "narration": "2003 年夏天，非典刚过，东莞的网吧里全是《传奇》的砍杀声。高考志愿表摊在桌上，妈妈把“金融”圈了三遍，爸爸说“去广州也好，离家近”。阿远从 QQ 上发来消息：你想去哪座城市？",
+      "options": [
+        {
+          "id": "finance",
+          "label": "金融，去广州",
+          "desire": "money",
+          "canon": true,
+          "effects": {
+            "money": 22,
+            "health": -8,
+            "love": 0,
+            "freedom": -10,
+            "parents": 8,
+            "regret": 6
+          },
+          "tags": {
+            "city": "广州",
+            "school": "金融"
+          },
+          "flags": {
+            "guangzhou": true,
+            "finance": true
+          },
+          "note": "你去了广州，读了金融。妈妈在电话里说：这个专业好。",
+          "echo": "2007 年股市冲到 6124 点。你会第一次觉得，自己学的数字和世界有关。",
+          "after": "报到那天广州下雨，红砖楼的台阶一直在淌水。你在财务处窗口交学费，收据被汗粘在指头上。排在你后面的男生探过头看专业，说：「金融啊，以后发财。」你把收据折了两折，塞进贴身的口袋。"
+        },
+        {
+          "id": "cs",
+          "label": "计算机，去深圳",
+          "desire": "money",
+          "canon": false,
+          "effects": {
+            "money": 14,
+            "health": -6,
+            "love": 0,
+            "freedom": 6,
+            "parents": 0,
+            "regret": 0
+          },
+          "tags": {
+            "city": "深圳",
+            "school": "计算机"
+          },
+          "flags": {
+            "shenzhen": true,
+            "cs": true
+          },
+          "note": "你去了深圳，学计算机。华强北的柜台一层挨着一层。",
+          "echo": "你写的第一个网页，会在很多年后变成你吃饭的手艺。",
+          "after": "第一堂上机课，机房的空调坏了，四十台机器一起响。窗外是深南大道的车流，老师让你在黑色屏幕上敲一行命令，敲错也不许改。你按下回车，屏幕滚出一行白字，你没看懂。"
+        },
+        {
+          "id": "medicine",
+          "label": "医学，去广州",
+          "desire": "parents",
+          "canon": false,
+          "effects": {
+            "money": 6,
+            "health": -12,
+            "love": -2,
+            "freedom": -14,
+            "parents": 12,
+            "regret": 2
+          },
+          "tags": {
+            "city": "广州",
+            "school": "医学"
+          },
+          "flags": {
+            "guangzhou": true,
+            "doctor": true
+          },
+          "note": "你去了广州，学医。五年本科，三年规培，妈妈的骄傲也很长。",
+          "echo": "以后你会习惯在饭吃到一半时被叫走。",
+          "after": "解剖楼在医学院最里面，福尔马林的味道从口罩边上钻进来。带教老师把手术刀按在托盘里，说：「第一刀从皮肤开始，手别抖。」你握刀的时候很稳，下课后却在楼梯口蹲了很久才站起来。"
+        },
+        {
+          "id": "normal",
+          "label": "读师范，回东莞",
+          "desire": "parents",
+          "canon": false,
+          "effects": {
+            "money": -4,
+            "health": 4,
+            "love": 6,
+            "freedom": -10,
+            "parents": 18,
+            "regret": 8
+          },
+          "tags": {
+            "city": "东莞",
+            "school": "师范"
+          },
+          "flags": {
+            "yangjiang": true,
+            "teacher": true
+          },
+          "note": "你读了师范，回东莞教书。妈妈很高兴，爸爸说这样也好。",
+          "echo": "你会记住很多别人的孩子，也会错过一些自己的日子。",
+          "after": "妈妈把你的被褥卷了又卷，用尼龙绳捆成十字。去师范报到那天，校门口的老榕树下贴着新生名单，你在第三张纸上找到自己的名字。妈妈站在旁边，把绳头又系了一遍。"
+        },
+        {
+          "id": "art",
+          "label": "美院，去广州",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -14,
+            "health": 2,
+            "love": 4,
+            "freedom": 16,
+            "parents": -8,
+            "regret": -6
+          },
+          "tags": {
+            "city": "广州",
+            "school": "美术"
+          },
+          "flags": {
+            "guangzhou": true,
+            "art": true
+          },
+          "note": "你去了广州，学画。画室很热，颜料很贵，你觉得值得。",
+          "echo": "你会一直记得调色板上那第一种颜色。",
+          "after": "素描课上，老师在黑板前摆了一个陶罐，让全班画三个小时。你旁边的女生一直在削铅笔，木屑落了一地。下课铃响，老师走过来看你的画，只说了一句：「明暗再压一压。」"
+        },
+        {
+          "id": "sports",
+          "label": "体育学院，去广州",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -8,
+            "health": 6,
+            "love": 2,
+            "freedom": 8,
+            "parents": -4,
+            "regret": -4
+          },
+          "tags": {
+            "city": "广州",
+            "school": "体育"
+          },
+          "flags": {
+            "guangzhou": true,
+            "athlete": true
+          },
+          "note": "你进了体育学院。每天六点出操，膝盖比成绩先老。",
+          "echo": "你的身体会替你记住每一次训练。",
+          "after": "钉鞋小半号，你把脚塞进去走了两步，脚趾顶着鞋头。队友教你把鞋带从里往外穿，说：「比赛跑到一半松了，没人救你。」晚上熄灯，你把钉鞋摆在床头，鞋钉朝着墙。"
+        },
+        {
+          "id": "media",
+          "label": "新闻，去广州",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -8,
+            "health": -2,
+            "love": 4,
+            "freedom": 12,
+            "parents": -6,
+            "regret": -4
+          },
+          "tags": {
+            "city": "广州",
+            "school": "新闻"
+          },
+          "flags": {
+            "guangzhou": true,
+            "media_school": true
+          },
+          "note": "你去了广州，读新闻。宿舍墙上贴着一张“铁肩担道义”。",
+          "echo": "你会写很多别人的故事，慢慢才敢写自己的。",
+          "after": "新闻写作课的老师把一沓报纸摔在讲台上：「新闻不是文学，先把『我』字删掉。」课后你去校报报名，学长递来一张空白稿纸，让你写今天食堂的菜价。你写了满满一页。"
+        },
+        {
+          "id": "ocean",
+          "label": "海洋，去湛江",
+          "desire": "freedom",
+          "canon": false,
+          "effects": {
+            "money": -12,
+            "health": 2,
+            "love": 6,
+            "freedom": 20,
+            "parents": -10,
+            "regret": -6
+          },
+          "tags": {
+            "city": "湛江",
+            "school": "海洋"
+          },
+          "flags": {
+            "zhanjiang": true,
+            "ocean": true
+          },
+          "note": "你去了湛江，学海洋。第一次出海，吐了一路，吐完还想再去。",
+          "echo": "你会在海上第一次看见没有边的时间。",
+          "after": "湛江的火车站很小，出站就是一股海腥味。摩的司机用雷州话问你去哪个校区，听说你学海洋，笑了：「学那个？跟我出海打鱼啦。」你上了车，一路看见晒在路边的渔网。"
+        },
+        {
+          "id": "repeat",
+          "label": "复读，留在东莞",
+          "desire": "parents",
+          "canon": false,
+          "effects": {
+            "money": -6,
+            "health": -10,
+            "love": 0,
+            "freedom": -6,
+            "parents": 14,
+            "regret": 8
+          },
+          "tags": {
+            "city": "东莞",
+            "school": "复读"
+          },
+          "flags": {
+            "linjiang": true,
+            "repeat": true
+          },
+          "goto": "repeat_year",
+          "note": "你复读了。妈妈每天给你送饭，爸爸不再问成绩。",
+          "echo": "你会晚一年毕业，也会多一年想清楚。",
+          "after": "复读班在东莞中学的旧楼，八月的教室没有空调，六十多个人挤着，风扇转得比人还慢。妈妈每天中午骑单车送饭，铝饭盒用毛巾裹着。她把饭盒放在窗台上，说：「吃完再做题，别省。」然后就走了，没问成绩。"
+        }
+      ],
+      "variants": [],
+      "depth": 1
+    },
+    {
+      "id": "first_job",
+      "kind": "life",
+      "age": 22,
+      "year": 2007,
+      "title": "第一份工作",
+      "era": {
+        "source": "街头",
+        "hot": [
+          "南海一号",
+          "股市 6124",
+          "iPhone"
+        ]
+      },
+      "narration": "毕业那年，股市冲上 6124 点，电视里天天在播。你手里有几个 offer：深圳的软件公司、广州的银行、广州的医院，还有一张回东莞的车票。阿远问你：我们以后在哪个城市？",
+      "variants": [
+        {
+          "when": {
+            "tags": {
+              "city": "深圳"
+            }
+          },
+          "narration": "毕业那年，股市冲上 6124 点。你站在深圳的华强北，柜台一层挨着一层，空气里有焊锡的味道。阿远问你：我们以后在哪个城市？"
+        },
+        {
+          "when": {
+            "tags": {
+              "city": "广州"
+            }
+          },
+          "narration": "毕业那年，股市冲上 6124 点。广州的地铁新开了几条线，珠江边的楼越盖越高。阿远问你：我们以后在哪个城市？"
+        },
+        {
+          "when": {
+            "picks": {
+              "volunteer": "art"
+            }
+          },
+          "narration": "毕业那年，你的画夹比简历厚。招聘会上没人看懂你的作品集，只有一家画室留下了你的电话。"
+        },
+        {
+          "when": {
+            "picks": {
+              "volunteer": "sports"
+            }
+          },
+          "narration": "毕业那年，你的膝盖先于简历发出了信号。教练说：还能练两年，但得开始想以后。"
+        },
+        {
+          "when": {
+            "picks": {
+              "volunteer": "ocean"
+            }
+          },
+          "narration": "毕业那年，你身上还有海腥味。同学去面试，你去码头看船。"
+        },
+        {
+          "when": {
+            "picks": {
+              "volunteer": "medicine"
+            }
+          },
+          "narration": "毕业那年，你的同学在投简历，你在背规培手册。妈妈把你的白大褂洗了三遍。"
+        }
+      ],
+      "options": [
+        {
+          "id": "portal",
+          "label": "去深圳，进软件公司",
+          "desire": "money",
+          "canon": true,
+          "effects": {
+            "money": 24,
+            "health": -14,
+            "love": -4,
+            "freedom": -8,
+            "parents": -4,
+            "regret": 4
+          },
+          "tags": {
+            "city": "深圳",
+            "job": "程序员"
+          },
+          "flags": {
+            "shenzhen": true,
+            "coder": true,
+            "portal": true
+          },
+          "requires": {
+            "flags": [
+              "cs"
+            ],
+            "reason": "你当年没学计算机"
+          },
+          "note": "你进了深圳的一家软件公司。华强北的柜台一层挨着一层。",
+          "echo": "你会经历一次互联网泡沫，也会赶上下一波。",
+          "after": "入职第一天，前台让你签访客表，笔是坏的。工位在十九楼，老周把一台旧笔记本推过来：「先看代码，别急着改，要改先问我。」你打开屏幕，壁纸还是上一个人留下的。"
+        },
+        {
+          "id": "bank",
+          "label": "去广州，进银行",
+          "desire": "money",
+          "canon": false,
+          "effects": {
+            "money": 22,
+            "health": -12,
+            "love": -4,
+            "freedom": -8,
+            "parents": -4,
+            "regret": 8
+          },
+          "tags": {
+            "city": "广州",
+            "job": "银行"
+          },
+          "flags": {
+            "guangzhou": true,
+            "bank": true
+          },
+          "requires": {
+            "flags": [
+              "finance"
+            ],
+            "reason": "你当年没学金融"
+          },
+          "note": "你进了广州的银行。西装是租的，酒局是真的。",
+          "echo": "你会很快学会在年底冲存款。",
+          "after": "入行第一周，你在柜台后面练点钞，练功券在桌上码成四摞。主管过来抽查，掐着秒表说：「数错一张，晚上留下来重练。」你练到九点，保安来关灯，你才把券捆好。"
+        },
+        {
+          "id": "hospital",
+          "label": "进广州医院",
+          "desire": "parents",
+          "canon": false,
+          "effects": {
+            "money": 6,
+            "health": -14,
+            "love": -4,
+            "freedom": -10,
+            "parents": 10,
+            "regret": 2
+          },
+          "tags": {
+            "city": "广州",
+            "job": "医生"
+          },
+          "flags": {
+            "hospital": true
+          },
+          "requires": {
+            "flags": [
+              "doctor"
+            ],
+            "reason": "你当年没学医"
+          },
+          "note": "你进了广州的医院。白大褂很合身，夜班很长。",
+          "echo": "你会见过很多人的最后一面。",
+          "after": "查房查到一半，三床的家属拉住你的白大褂，问昨天的化验单什么时候出。你答不上来，转头去找带教。带教头也没抬：「你先说，我听着。」你把单子翻了两遍才开口。"
+        },
+        {
+          "id": "school",
+          "label": "回东莞教书",
+          "desire": "parents",
+          "canon": false,
+          "effects": {
+            "money": -2,
+            "health": 4,
+            "love": 6,
+            "freedom": -8,
+            "parents": 18,
+            "regret": 6
+          },
+          "tags": {
+            "city": "东莞",
+            "job": "教师"
+          },
+          "flags": {
+            "yangjiang": true,
+            "school_teacher": true
+          },
+          "requires": {
+            "flags": [
+              "teacher"
+            ],
+            "reason": "你当年没读师范"
+          },
+          "note": "你回了东莞教书。妈妈在饭桌上一直笑。",
+          "echo": "你会有一张稳定的工资条，和很多个一样的下午。",
+          "after": "初二（三）班的门牌是新钉的。你点名点到一半，后排一个男生举手：「老师，你看着比我们大不了几岁。」全班笑起来。你翻过花名册，说下课再讲，粉笔灰在窗户的光里飘。"
+        },
+        {
+          "id": "studio",
+          "label": "去广州画室代课，一边画画",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -10,
+            "health": 2,
+            "love": 2,
+            "freedom": 12,
+            "parents": -8,
+            "regret": -4
+          },
+          "tags": {
+            "city": "广州",
+            "job": "画画"
+          },
+          "flags": {
+            "guangzhou": true,
+            "studio": true,
+            "painter": true
+          },
+          "requires": {
+            "flags": [
+              "art"
+            ],
+            "reason": "你当年没学美术"
+          },
+          "note": "你在广州的画室代课。白天教小孩，晚上画自己的。",
+          "echo": "你的画会先被挂在咖啡馆，后来才被人记住。",
+          "after": "画室的洗笔桶是塑料的，被踢翻在地。一个小男孩抬头看你：「老师，我画完了。」你蹲下去擦，水混着颜料，越擦越是一片灰蓝。隔壁教室的家长在问几点下课。"
+        },
+        {
+          "id": "team",
+          "label": "进省队，继续练",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -8,
+            "health": -8,
+            "love": 0,
+            "freedom": 6,
+            "parents": -4,
+            "regret": -4
+          },
+          "tags": {
+            "city": "广州",
+            "job": "运动员"
+          },
+          "flags": {
+            "pro_athlete": true
+          },
+          "requires": {
+            "flags": [
+              "athlete"
+            ],
+            "min": {
+              "health": 70
+            },
+            "reason": "你当年没进体育学院，或者身体已经不允许"
+          },
+          "note": "你进了省队。成绩上去了，膝盖开始响。",
+          "echo": "你会有一次离全国赛很近的机会。",
+          "after": "进队报到那天，队医先给你量了身高体重，在表上画了个圈。宿舍床头贴着各自的比赛号码，你的那个还是手写的。晚上熄灯，室友把一包肌贴放你枕边：「省着用，一个月只发两包。」"
+        },
+        {
+          "id": "newsroom",
+          "label": "去广州，进报社",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -6,
+            "health": -6,
+            "love": 4,
+            "freedom": 12,
+            "parents": -6,
+            "regret": -4
+          },
+          "tags": {
+            "city": "广州",
+            "job": "记者"
+          },
+          "flags": {
+            "guangzhou": true,
+            "newsroom": true,
+            "writer": true
+          },
+          "requires": {
+            "flags": [
+              "media_school"
+            ],
+            "reason": "你当年没读新闻"
+          },
+          "note": "你进了广州的一家报社。稿子要手写，传真机很慢。",
+          "echo": "你会写很多人的故事，也会看见纸媒慢慢变薄。",
+          "after": "编辑部在五楼，几张旧桌子拼成一条长案。报到那天，主任递给你一个采访本：「明天去城中村，写写那些租房的人。」本子第一页被撕过，留着一行没撕干净的钢笔字。"
+        },
+        {
+          "id": "fisherman",
+          "label": "回东莞，跟船出海",
+          "desire": "freedom",
+          "canon": false,
+          "effects": {
+            "money": 2,
+            "health": -6,
+            "love": 2,
+            "freedom": 8,
+            "parents": 6,
+            "regret": 2
+          },
+          "tags": {
+            "city": "东莞",
+            "job": "出海"
+          },
+          "flags": {
+            "yangjiang": true,
+            "fisherman": true
+          },
+          "note": "你回了东莞，跟爸爸的船出海。第一次看见凌晨四点的海。",
+          "echo": "你会知道台风来之前，海是什么颜色。",
+          "goto": "sea_training",
+          "after": "回港那天，裤腿上全是盐渍。爸爸蹲在船头理网，把一捆断掉的尼龙线扔给你：「从这头开始接，接不上别吃饭。」你坐在船板上接了一个下午，指腹被线勒出白印。"
+        },
+        {
+          "id": "factory",
+          "label": "去东莞，进电子厂",
+          "desire": "money",
+          "canon": false,
+          "effects": {
+            "money": 2,
+            "health": -10,
+            "love": 0,
+            "freedom": -6,
+            "parents": -4,
+            "regret": 4
+          },
+          "tags": {
+            "city": "东莞",
+            "job": "工人"
+          },
+          "flags": {
+            "dongguan": true,
+            "factory": true
+          },
+          "note": "你去了东莞，进了电子厂。流水线的灯，比太阳还准时。",
+          "echo": "你会认识很多和你一样从车站走出来的人。",
+          "goto": "factory_floor",
+          "after": "进厂第一天，宿管把你分到八人间最里面那张床，床板上有人用刀刻了一行小字：干满三个月。食堂的饭票是塑料的，打饭阿姨把勺子一抖，肉又滑回盆里两块。"
+        },
+        {
+          "id": "civil",
+          "label": "回东莞，考公",
+          "desire": "parents",
+          "canon": false,
+          "effects": {
+            "money": -2,
+            "health": 4,
+            "love": 4,
+            "freedom": -10,
+            "parents": 18,
+            "regret": 8
+          },
+          "tags": {
+            "city": "东莞",
+            "job": "公务员"
+          },
+          "flags": {
+            "yangjiang": true,
+            "civil": true
+          },
+          "note": "你回了东莞，考上了公务员。妈妈在饭桌上一直笑。",
+          "echo": "你会有一张稳定的工资条，和很多个一样的下午。",
+          "after": "录取名单贴在镇政府大院的公告栏上，红纸黑字，你在倒数第二行找到自己。门卫端着搪瓷杯出来，眯眼看了看：「新来的那个？明天八点，别迟到。」你在墙边站了一会儿，才想起给家里打电话。"
+        },
+        {
+          "id": "grad",
+          "label": "读研，缓三年",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -6,
+            "health": 0,
+            "love": 2,
+            "freedom": 8,
+            "parents": -4,
+            "regret": 0
+          },
+          "tags": {
+            "city": "广州",
+            "job": "研究生"
+          },
+          "flags": {
+            "grad": true
+          },
+          "note": "你读了研。2007 年，考研的人一年比一年多。",
+          "echo": "你多读了三年书，也晚三年面对房价。",
+          "after": "研究生楼的四人间比本科还挤，室友桌上已经摞了三本考博英语。导师第一次见面，把一张书单压在茶杯底下，让学生先读完再来谈题目。窗外是本科部的军训口号，一声一声。"
+        },
+        {
+          "id": "vendor",
+          "label": "去深圳华强北，租个柜台",
+          "desire": "money",
+          "canon": false,
+          "effects": {
+            "money": 4,
+            "health": -6,
+            "love": 0,
+            "freedom": 10,
+            "parents": -6,
+            "regret": 2
+          },
+          "tags": {
+            "city": "深圳",
+            "job": "小生意"
+          },
+          "flags": {
+            "shenzhen": true,
+            "vendor": true,
+            "shop": true
+          },
+          "note": "你在华强北租了个柜台，卖组装机。",
+          "echo": "你会第一次知道，进货价和人情价是两回事。",
+          "after": "隔壁柜台给你介绍了个客户，要十台同款机箱。你按单子去仓库提货，老板把烟夹在耳朵上，一边点货一边说：「现款，不赊。」你数完钱，口袋里只剩回华强北的车费。"
+        },
+        {
+          "id": "freelance",
+          "label": "不找正式工作，先接零活",
+          "desire": "freedom",
+          "canon": false,
+          "effects": {
+            "money": -14,
+            "health": 4,
+            "love": 0,
+            "freedom": 18,
+            "parents": -8,
+            "regret": 2
+          },
+          "tags": {
+            "city": "广州",
+            "job": "自由职业"
+          },
+          "flags": {
+            "freelance": true
+          },
+          "note": "你没有找正式工作，先接零活。时间是你的，账单也是你的。",
+          "echo": "你会先失去社保，再找回一点自己。",
+          "after": "第一个月，你自己去街道办交社保，在窗口排了四十分钟。工作人员翻完材料说：「灵活就业要带居住证。」你回去翻箱倒柜，最后在一沓合同底下找到那张卡。"
+        },
+        {
+          "id": "glamour",
+          "label": "去广州，进广告公司",
+          "desire": "money",
+          "canon": false,
+          "effects": {
+            "money": 6,
+            "health": -4,
+            "love": -2,
+            "freedom": 2,
+            "parents": -6,
+            "regret": 4
+          },
+          "tags": {
+            "city": "广州",
+            "job": "广告"
+          },
+          "flags": {
+            "guangzhou": true,
+            "glamour": true
+          },
+          "note": "你去了广州，进广告公司。珠江边、酒局、品牌，朋友圈很亮。",
+          "echo": "你会学会在凌晨卸妆，也会学会对所有人笑。",
+          "after": "提案改到第四稿，会议室的白板全是划掉的标题。总监把烟按进纸杯：「客户要的不是这个，但你就按这个做，先让他们点头。」凌晨三点，你和同事在楼下吃云吞面。"
+        }
+      ],
+      "depth": 2
+    },
+    {
+      "id": "mirror_1",
+      "kind": "question",
+      "age": 23,
+      "year": 2008,
+      "title": "拷问 · 被看见",
+      "era": {
+        "source": "电视",
+        "hot": [
+          "北京奥运",
+          "汶川",
+          "金融危机"
+        ]
+      },
+      "narration": "2008 年，奥运开幕式那天，你在出租屋里看直播。汶川地震才过去三个月，金融危机又来了。你问自己：如果这一生做的每个选择，永远不会有人知道，也没有人鼓掌，你还会这样选吗？",
+      "options": [
+        {
+          "id": "yes",
+          "label": "会。我选的是我想过的日子。",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": 0,
+            "health": 0,
+            "love": 0,
+            "freedom": 0,
+            "parents": 0,
+            "regret": -4
+          },
+          "flags": {
+            "authentic": true
+          },
+          "note": "你把“被看见”从选择里拿掉了。剩下的，才是你真正想要的。",
+          "after": "你说完那句话，电视里正放到烟花脚印，一个一个走过北京的中轴线。手机在桌上震动，是阿远发来的 QQ：「你在看吗？」你回了一个「在」，把音量调小一格，听见楼下有人在放鞭炮。"
+        },
+        {
+          "id": "no",
+          "label": "不会。我选别人看得懂的路。",
+          "desire": "parents",
+          "canon": false,
+          "effects": {
+            "money": 0,
+            "health": 0,
+            "love": 0,
+            "freedom": 0,
+            "parents": 0,
+            "regret": 8
+          },
+          "flags": {
+            "performative": true
+          },
+          "note": "你承认了：有些选择，是演给别人看的。承认之后，反而轻松了一点。",
+          "after": "你把声音关到最小，打开电脑，QQ 空间里十几条动态还没删。你一条一条往下翻，把上个月发的那张照片设成仅自己可见。妈妈在客厅喊：「你表姐下个月结婚，到时候回来一趟。」"
+        }
+      ],
+      "depth": 3,
+      "variants": [
+        {
+          "when": {
+            "flags": [
+              "coder"
+            ]
+          },
+          "narration": "2008 年，你在深圳加班。奥运开幕式在工位旁边开着，你改完一个 bug 才抬头看点火。你问自己：如果这一生做的每个选择，永远不会有人知道，也没有人鼓掌，你还会这样选吗？"
+        },
+        {
+          "when": {
+            "flags": [
+              "doctor"
+            ]
+          },
+          "narration": "2008 年，你在医院值夜班。走廊的电视在放奥运开幕式，你端着药盘路过。你问自己：如果这一生做的每个选择，永远不会有人知道，也没有人鼓掌，你还会这样选吗？"
+        },
+        {
+          "when": {
+            "flags": [
+              "school_teacher"
+            ]
+          },
+          "narration": "2008 年，你在东莞教书。暑假将尽，你在办公室改作业，窗外在放奥运。你问自己：如果这一生做的每个选择，永远不会有人知道，也没有人鼓掌，你还会这样选吗？"
+        },
+        {
+          "when": {
+            "flags": [
+              "factory"
+            ]
+          },
+          "narration": "2008 年，你在东莞的车间。奥运开幕式那天，厂里放了一天假。你问自己：如果这一生做的每个选择，永远不会有人知道，也没有人鼓掌，你还会这样选吗？"
+        }
+      ]
+    },
+    {
+      "id": "partner",
+      "kind": "life",
+      "age": 25,
+      "year": 2010,
+      "title": "那个人",
+      "era": {
+        "source": "微博",
+        "hot": [
+          "广州亚运",
+          "微博",
+          "房价"
+        ]
+      },
+      "narration": "二十五岁，广州亚运会的吉祥物摆满了商场。微博刚火，房价开始涨。阿远还在等你给一个答案；妈妈安排了一场相亲；QQ 空间里，同学开始晒婚纱照。",
+      "variants": [
+        {
+          "when": {
+            "flags": [
+              "coder"
+            ]
+          },
+          "narration": "二十五岁，你在深圳写代码。需求改到第七版，凌晨的华强北还亮着。阿远问你：我们以后在哪个城市？"
+        },
+        {
+          "when": {
+            "flags": [
+              "bank"
+            ]
+          },
+          "narration": "二十五岁，你在广州的银行。年底冲存款，酒局一场接一场。阿远问你：我们以后在哪个城市？"
+        },
+        {
+          "when": {
+            "flags": [
+              "hospital"
+            ]
+          },
+          "narration": "二十五岁，你在省城医院值夜班。走廊的灯很白，你想不起上一次按时吃饭是什么时候。阿远问你：我们以后在哪个城市？"
+        },
+        {
+          "when": {
+            "flags": [
+              "school_teacher"
+            ]
+          },
+          "narration": "二十五岁，你在东莞教书。学生叫你老师，妈妈在办公室门口等你下班。阿远从别的城市发来消息：你还好吗？"
+        },
+        {
+          "when": {
+            "tags": {
+              "city": "广州"
+            }
+          },
+          "narration": "二十五岁，你在广州。亚运会的吉祥物摆满了商场，地铁里的人在说房子。阿远还在等你给一个答案；妈妈在电话里问：什么时候带个人回来？"
+        },
+        {
+          "when": {
+            "tags": {
+              "city": "深圳"
+            }
+          },
+          "narration": "二十五岁，你在深圳。华强北的柜台换成了手机店，房价开始涨。阿远还在等你给一个答案；妈妈在电话里问：什么时候带个人回来？"
+        },
+        {
+          "when": {
+            "tags": {
+              "city": "东莞"
+            }
+          },
+          "narration": "二十五岁，你在东莞。龙舟节刚过，同事开始给你介绍对象，妈妈把相亲安排在了周末。阿远从别的城市发来消息：你还好吗？"
+        },
+        {
+          "when": {
+            "picks": {
+              "first_job": "factory"
+            }
+          },
+          "narration": "二十五岁，你在东莞的厂里做到线长。相亲对象问你做什么，你说：管一条线。她说：那也挺好。"
+        },
+        {
+          "when": {
+            "picks": {
+              "first_job": "fisherman"
+            }
+          },
+          "narration": "二十五岁，你还在海上。相亲对象听说你一出海就是半个月，没有再回消息。"
+        },
+        {
+          "when": {
+            "picks": {
+              "first_job": "freelance"
+            }
+          },
+          "narration": "二十五岁，你没有固定单位。妈妈跟人介绍你时说：他自己做点事。"
+        }
+      ],
+      "options": [
+        {
+          "id": "marry",
+          "label": "和阿远结婚",
+          "desire": "love",
+          "canon": true,
+          "effects": {
+            "money": -8,
+            "health": 0,
+            "love": 24,
+            "freedom": -4,
+            "parents": 6,
+            "regret": -4
+          },
+          "tags": {
+            "partner": "阿远"
+          },
+          "flags": {
+            "married": true,
+            "ayuan": true
+          },
+          "note": "你和阿远结了婚。婚礼不大，阿远哭了，你笑了。",
+          "after": "婚礼散场已经十点，酒楼的服务员在收红桌布。妈妈把一袋没吃完的喜糖塞给你：「以后不许欺负人家。」阿远在车里等你，高跟鞋提在手上，头靠着车窗睡着了。"
+        },
+        {
+          "id": "leave",
+          "label": "分手，去深圳",
+          "desire": "freedom",
+          "canon": false,
+          "effects": {
+            "money": 4,
+            "health": 0,
+            "love": -12,
+            "freedom": 18,
+            "parents": -4,
+            "regret": 12
+          },
+          "tags": {
+            "city": "深圳",
+            "partner": "一个人"
+          },
+          "flags": {
+            "single": true,
+            "shenzhen": true
+          },
+          "unset": [
+            "ayuan"
+          ],
+          "note": "你和阿远分了手，去了深圳。没有人再问你什么时候回家。",
+          "after": "你们约在火车站旁边一间奶茶店，说了不到二十分钟。阿远把钥匙放在桌上推过来：「东西我收好了，你什么时候来拿都行。」她先走的。你坐着把没动过的那杯喝完，冰块早化了。"
+        },
+        {
+          "id": "match",
+          "label": "相亲，和合适的人结婚",
+          "desire": "parents",
+          "canon": false,
+          "effects": {
+            "money": 6,
+            "health": 0,
+            "love": 12,
+            "freedom": -8,
+            "parents": 14,
+            "regret": 6
+          },
+          "tags": {
+            "partner": "相亲对象"
+          },
+          "flags": {
+            "married": true,
+            "match": true
+          },
+          "note": "你和一个合适的人结了婚。妈妈终于不再叹气。",
+          "after": "相亲约在东莞一间茶楼，两家人坐了一整桌。对方给你倒茶，手腕上的表是新的，说：「我平时加班多，可能顾不上家。」妈妈在桌下碰了碰你的膝盖，你笑着点头。"
+        },
+        {
+          "id": "distance",
+          "label": "和阿远异地，不急着结婚",
+          "desire": "love",
+          "canon": false,
+          "effects": {
+            "money": 0,
+            "health": 0,
+            "love": 12,
+            "freedom": 8,
+            "parents": -4,
+            "regret": 4
+          },
+          "tags": {
+            "partner": "阿远（异地）"
+          },
+          "flags": {
+            "ayuan": true,
+            "ld": true
+          },
+          "note": "你和阿远异地。你们每天打电话，偶尔吵架，谁也没有先说分手。",
+          "after": "送阿远上火车那天，站台的风很大。她把行李放上架，隔着车窗比了个打电话的手势。车开出两节，手机才收到她的消息：「到了给你打。」你攥着手机，一直攥到出站。"
+        },
+        {
+          "id": "single",
+          "label": "不婚，一个人",
+          "desire": "freedom",
+          "canon": false,
+          "effects": {
+            "money": 4,
+            "health": 0,
+            "love": -8,
+            "freedom": 18,
+            "parents": -12,
+            "regret": 12
+          },
+          "tags": {
+            "partner": "一个人"
+          },
+          "flags": {
+            "single": true
+          },
+          "unset": [
+            "ayuan"
+          ],
+          "note": "你决定不婚。妈妈哭了两次，后来不再提。",
+          "after": "那年春节，家里摆了两桌。姑妈夹了块鱼肉给你：「一个人老了怎么办？」你把刺挑出来，说请护工。妈妈在厨房里一直没出来，碗筷碰在一起的声音比平时响。"
+        },
+        {
+          "id": "abroad",
+          "label": "和阿远一起出国",
+          "desire": "love",
+          "canon": false,
+          "effects": {
+            "money": -12,
+            "health": -2,
+            "love": 18,
+            "freedom": 16,
+            "parents": -12,
+            "regret": -4
+          },
+          "tags": {
+            "city": "国外",
+            "partner": "阿远"
+          },
+          "flags": {
+            "married": true,
+            "abroad": true,
+            "ayuan": true
+          },
+          "requires": {
+            "flags": [
+              "ayuan"
+            ],
+            "reason": "阿远已经不在你身边了"
+          },
+          "note": "你和阿远一起出了国。机场里，妈妈没有回头。",
+          "after": "飞机起飞后十分钟，云把广州遮没了。阿远把头靠在你肩上：「睡一会儿，到了我叫你。」你睡不着，摸到背包侧袋里爸爸塞的信封，很薄，像只有几张纸币。你把信封又按回原处。"
+        }
+      ],
+      "depth": 4
+    },
+    {
+      "id": "thirty",
+      "kind": "life",
+      "age": 30,
+      "year": 2015,
+      "title": "三十岁",
+      "era": {
+        "source": "微信",
+        "hot": [
+          "大众创业",
+          "股灾",
+          "二胎"
+        ]
+      },
+      "narration": "三十岁生日那天，你在加班。大众创业的口号贴满了咖啡馆，股市在夏天冲上又跌下。老周递给你一杯咖啡：再往上走一步，还是现在就走？手机里是妈妈发来的体检报告。",
+      "variants": [
+        {
+          "when": {
+            "flags": [
+              "coder"
+            ]
+          },
+          "narration": "三十岁生日，你在公司改一个紧急需求。朋友圈里有人融资，有人爆仓。老周递来咖啡：再往上走一步，还是现在就走？"
+        },
+        {
+          "when": {
+            "flags": [
+              "bank"
+            ]
+          },
+          "narration": "三十岁生日，你在陪客户。酒桌上有人叫你总，你知道那只是酒话。老周发来消息：要不要换个活法？"
+        },
+        {
+          "when": {
+            "flags": [
+              "hospital"
+            ]
+          },
+          "narration": "三十岁生日，你在值夜班。妈妈的体检报告在口袋里，你还没拆。老周发来消息：要不要出来坐坐？"
+        },
+        {
+          "when": {
+            "flags": [
+              "school_teacher"
+            ]
+          },
+          "narration": "三十岁生日，你改完最后一本作业。妈妈把体检报告压在碗底下。老周从广州打来电话：要不要回来？"
+        },
+        {
+          "when": {
+            "flags": [
+              "married"
+            ]
+          },
+          "narration": "三十岁生日，伴侣订了蛋糕，你在加班。朋友圈里全是创业和股灾。老周递给你一杯咖啡：再往上走一步，还是现在就走？手机里是妈妈发来的体检报告。"
+        },
+        {
+          "when": {
+            "flags": [
+              "single"
+            ]
+          },
+          "narration": "三十岁生日，你一个人吃完面。朋友圈里有人融资，有人爆仓。老周递来一杯咖啡：再往上走一步，还是现在就走？"
+        },
+        {
+          "when": {
+            "tags": {
+              "city": "东莞"
+            }
+          },
+          "narration": "三十岁生日，你下班回家吃饭。妈妈把体检报告压在碗底下，说没事。老周从广州打来电话：要不要回来？"
+        },
+        {
+          "when": {
+            "picks": {
+              "partner": "leave"
+            }
+          },
+          "narration": "三十岁生日，你一个人吃完面。手机里没有未读消息，只有外卖平台的优惠券。"
+        },
+        {
+          "when": {
+            "picks": {
+              "partner": "marry"
+            }
+          },
+          "narration": "三十岁生日，伴侣订了蛋糕。你加班到十点，蛋糕上的蜡烛已经化了一半。"
+        },
+        {
+          "when": {
+            "picks": {
+              "partner": "single"
+            }
+          },
+          "narration": "三十岁生日，你给自己买了一束花。花店老板问：送人吗？你说：送自己。"
+        }
+      ],
+      "options": [
+        {
+          "id": "promote",
+          "label": "留下，升管理",
+          "desire": "money",
+          "canon": true,
+          "effects": {
+            "money": 20,
+            "health": -14,
+            "love": -4,
+            "freedom": -8,
+            "parents": -4,
+            "regret": 4
+          },
+          "flags": {
+            "manager": true
+          },
+          "note": "你升了管理。周报变成了别人的周报，咖啡变成了两杯。",
+          "echo": "你的名字会出现在更多邮件里，也会出现在更少的饭桌上。",
+          "noteVariants": [
+            {
+              "when": {
+                "flags": [
+                  "child"
+                ]
+              },
+              "note": "你升了管理。孩子的家长会还是没去。"
+            },
+            {
+              "when": {
+                "flags": [
+                  "married"
+                ]
+              },
+              "note": "你升了管理。伴侣说你越来越像你的老板。"
+            },
+            {
+              "when": {
+                "flags": [
+                  "single"
+                ]
+              },
+              "note": "你升了管理，家里还是只有你一个人。"
+            }
+          ],
+          "after": "任命邮件发出来的那个上午，行政把你的东西搬进靠窗的隔间。老周站在门口，把一串钥匙搁在桌角：「以后会议室归你锁。」你点了头，才发现他手里还剩一把。"
+        },
+        {
+          "id": "found",
+          "label": "辞职，创业",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -16,
+            "health": -8,
+            "love": -4,
+            "freedom": 18,
+            "parents": 0,
+            "regret": -6
+          },
+          "flags": {
+            "founder": true
+          },
+          "note": "你辞了职，和两个朋友做产品。第一年没有工资，但每天早上是你自己醒的。",
+          "goto": "startup_round",
+          "after": "你在辞职信上签完字，下午就去了南头一间民房。三个人蹲在地上装白板，一个朋友拧到第三颗螺丝才说：「工资的事，先别跟家里讲。」窗外在修路，电钻响了一下午。"
+        },
+        {
+          "id": "write",
+          "label": "辞职，开始写作",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -14,
+            "health": 4,
+            "love": 2,
+            "freedom": 14,
+            "parents": -6,
+            "regret": -8
+          },
+          "tags": {
+            "job": "写作"
+          },
+          "flags": {
+            "writer": true,
+            "craft": true
+          },
+          "requires": {
+            "any": [
+              {
+                "flags": [
+                  "newsroom"
+                ]
+              },
+              {
+                "flags": [
+                  "media_school"
+                ]
+              }
+            ],
+            "reason": "你当年没读新闻"
+          },
+          "note": "你辞了职，开始写作。第一年没有发表，但你每天都能写一点。",
+          "after": "办完离职手续，你把报社的采访本塞进纸箱。晚上十一点，你在出租屋给一个公众号投了第一篇稿，编辑回：「太长了，能砍到两千字吗？」你删到第四遍，天亮了，楼下早餐店刚开。"
+        },
+        {
+          "id": "paint",
+          "label": "辞职，去画画",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -12,
+            "health": 4,
+            "love": 2,
+            "freedom": 12,
+            "parents": -8,
+            "regret": -8
+          },
+          "tags": {
+            "job": "画画"
+          },
+          "flags": {
+            "painter2": true,
+            "craft": true
+          },
+          "requires": {
+            "any": [
+              {
+                "flags": [
+                  "studio"
+                ]
+              },
+              {
+                "flags": [
+                  "art"
+                ]
+              }
+            ],
+            "reason": "你放下了画笔"
+          },
+          "note": "你辞了职，去画画。收入降了，颜色多了。",
+          "after": "交回工牌那天，你先去了美院后门的画材店。老板认得你，把两管赊账的颜料写进本子：「卖了画再给，别又去上班。」你抱着颜料走回出租屋，路上没舍得坐公交。"
+        },
+        {
+          "id": "coach",
+          "label": "退役，去当教练",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": 0,
+            "health": 4,
+            "love": 2,
+            "freedom": 8,
+            "parents": 0,
+            "regret": -4
+          },
+          "tags": {
+            "job": "教练"
+          },
+          "flags": {
+            "coach": true
+          },
+          "requires": {
+            "any": [
+              {
+                "flags": [
+                  "pro_athlete"
+                ]
+              },
+              {
+                "flags": [
+                  "athlete"
+                ]
+              }
+            ],
+            "reason": "你没有运动员的底子"
+          },
+          "note": "你退役了，去当教练。你开始教别人怎么跑。",
+          "after": "退役手续办完的第二天早上六点，你站回体校的跑道。一个十三岁的孩子跑完八百米，扶着膝盖问：「教练，我是不是跑错了？」你让他重跑一圈，自己站在终点线外，没喊加油。"
+        },
+        {
+          "id": "factory_boss",
+          "label": "把档口做成工厂",
+          "desire": "money",
+          "canon": false,
+          "effects": {
+            "money": 14,
+            "health": -8,
+            "love": 0,
+            "freedom": -4,
+            "parents": 0,
+            "regret": 0
+          },
+          "tags": {
+            "city": "东莞",
+            "job": "工厂"
+          },
+          "flags": {
+            "factory_owner": true,
+            "boss": true
+          },
+          "requires": {
+            "any": [
+              {
+                "flags": [
+                  "vendor"
+                ]
+              },
+              {
+                "flags": [
+                  "factory"
+                ]
+              },
+              {
+                "flags": [
+                  "shop"
+                ]
+              }
+            ],
+            "reason": "你没有可以做成工厂的档口"
+          },
+          "note": "你把档口做成了工厂。订单排到明年，工人从十几个变成几百个。",
+          "echo": "你会第一次发现，几百个人的饭碗压在你一个人身上。",
+          "after": "新买的注塑机运进车间那天，门口的红纸还没贴。工人排成两排卸货，车间主任凑过来小声说：「老板，电不够用，得去求供电所。」你在单子上签字，笔尖把纸戳了个洞。"
+        },
+        {
+          "id": "sea_owner",
+          "label": "承包一片海",
+          "desire": "money",
+          "canon": false,
+          "effects": {
+            "money": 10,
+            "health": -4,
+            "love": 2,
+            "freedom": 6,
+            "parents": 4,
+            "regret": -2
+          },
+          "tags": {
+            "city": "东莞",
+            "job": "养殖"
+          },
+          "flags": {
+            "sea_owner": true
+          },
+          "requires": {
+            "any": [
+              {
+                "flags": [
+                  "fisherman"
+                ]
+              },
+              {
+                "flags": [
+                  "ocean"
+                ]
+              }
+            ],
+            "reason": "你没有下过海"
+          },
+          "note": "你承包了一片海。台风来之前，你整夜睡不着。",
+          "echo": "你会知道，靠天吃饭这四个字有多重。",
+          "after": "承包合同盖章那天下午，你跟着爸爸上了新湾的渔排。他把一捆旧缆绳扔给你：「这海不认合同，只认你熬不熬得住。」缆绳上还有别人家的漆，你一节一节理到天黑。"
+        },
+        {
+          "id": "home",
+          "label": "回东莞，陪父母",
+          "desire": "parents",
+          "canon": false,
+          "effects": {
+            "money": -8,
+            "health": 4,
+            "love": 4,
+            "freedom": -4,
+            "parents": 22,
+            "regret": 2
+          },
+          "tags": {
+            "city": "东莞"
+          },
+          "flags": {
+            "linjiang": true,
+            "came_home": true
+          },
+          "note": "你回了东莞。妈妈的体检报告有人陪着去拿了。",
+          "noteVariants": [
+            {
+              "when": {
+                "tags": {
+                  "city": "东莞"
+                }
+              },
+              "note": "你回了东莞。妈妈把体检报告收进了抽屉。"
+            }
+          ],
+          "after": "回东莞第三天，你陪妈妈去镇医院复查。候诊时她把病历本抱在怀里，说：「别跟你爸讲，他血压高。」叫到她名字，你站起来去扶她，她摆摆手说自己能走。"
+        },
+        {
+          "id": "study",
+          "label": "去读一个学位",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -12,
+            "health": 4,
+            "love": 0,
+            "freedom": 10,
+            "parents": -4,
+            "regret": -8
+          },
+          "tags": {
+            "job": "学生"
+          },
+          "flags": {
+            "student": true
+          },
+          "note": "你辞了工作去读书。同学比你小十岁，你第一次不急着证明什么。",
+          "after": "第一节课，你坐在阶梯教室最后一排。旁边的男生翻到你的笔记本，问：「哥，你以前做什么的？」下课他去打球，你在图书馆坐到闭馆，中间只站起来接了一次水。"
+        },
+        {
+          "id": "house",
+          "label": "为了家，买学区房",
+          "desire": "parents",
+          "canon": false,
+          "effects": {
+            "money": -18,
+            "health": -2,
+            "love": 8,
+            "freedom": -8,
+            "parents": 6,
+            "regret": 4
+          },
+          "flags": {
+            "house": true,
+            "child": true
+          },
+          "requires": {
+            "flags": [
+              "married"
+            ],
+            "reason": "你没有成家，这条线不存在"
+          },
+          "note": "你买了学区房。孩子还没出生，名字已经想了十个。",
+          "after": "签完购房合同，中介把文件袋递给你：「学位还剩三年，够用。」你在银行排队办贷款，一张表填了三遍。手机在桌上震了二十三次，都是家长群，你一条也没点开。"
+        }
+      ],
+      "depth": 5
+    },
+    {
+      "id": "mirror_2",
+      "kind": "question",
+      "age": 31,
+      "year": 2016,
+      "title": "拷问 · 晚年",
+      "era": {
+        "source": "直播",
+        "hot": [
+          "直播元年",
+          "网红",
+          "房价"
+        ]
+      },
+      "narration": "2016 年，直播刚刚火起来，有人在镜头前吃饭，有人一个月赚了你一年的工资。你关掉手机，问自己：你最怕哪一种晚年？",
+      "options": [
+        {
+          "id": "poor",
+          "label": "怕穷。怕老了还在算钱。",
+          "desire": "money",
+          "canon": false,
+          "effects": {
+            "money": 0,
+            "health": 0,
+            "love": 0,
+            "freedom": 0,
+            "parents": 0,
+            "regret": 0
+          },
+          "flags": {
+            "fear_poor": true
+          },
+          "note": "你决定，先保住能保住的东西。",
+          "after": "凌晨一点，你关掉直播，点开手机银行输密码。隔天中午同事喊聚餐，你摆摆手：「这月不去了，房贷刚扣。」回到工位，你把购物车里的跑鞋删了，又把外卖软件卸了。"
+        },
+        {
+          "id": "alone",
+          "label": "怕孤独。怕老了身边没人。",
+          "desire": "love",
+          "canon": false,
+          "effects": {
+            "money": 0,
+            "health": 0,
+            "love": 0,
+            "freedom": 0,
+            "parents": 0,
+            "regret": 0
+          },
+          "flags": {
+            "fear_alone": true
+          },
+          "note": "你开始把一些人，放回自己的计划里。",
+          "after": "凌晨两点，你翻通讯录翻到表姐的名字，发过去一句「最近好吗」。早上七点她回：「你妈说你一个人住，让我多问问你。」你盯着那条消息，把通话记录往上划了很远。"
+        },
+        {
+          "id": "waste",
+          "label": "怕白活。怕没做过一件真事。",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": 0,
+            "health": 0,
+            "love": 0,
+            "freedom": 0,
+            "parents": 0,
+            "regret": -2
+          },
+          "flags": {
+            "fear_waste": true
+          },
+          "note": "你不再问值不值，只问是不是自己选的。",
+          "after": "第二天午休，你下楼去琴行问吉他课。老板把价目表推过来：「成人班，周三晚上，先试一节。」你付了钱，回公司把课表存进相册，谁也没说。下班时你绕路去买了琴。"
+        }
+      ],
+      "depth": 6,
+      "variants": [
+        {
+          "when": {
+            "flags": [
+              "child"
+            ]
+          },
+          "narration": "2016 年，孩子上小学了。你刷到一条微博：有人三十岁就退休，有人四十岁还在投简历。你关掉手机，问自己：你最怕哪一种晚年？"
+        },
+        {
+          "when": {
+            "flags": [
+              "single"
+            ]
+          },
+          "narration": "2016 年，你一个人住。深夜刷到一条微博：有人三十岁就退休，有人四十岁还在投简历。你关掉手机，问自己：你最怕哪一种晚年？"
+        },
+        {
+          "when": {
+            "flags": [
+              "divorced"
+            ]
+          },
+          "narration": "2016 年，你刚离婚。你刷到一条微博：有人三十岁就退休，有人四十岁还在投简历。你关掉手机，问自己：你最怕哪一种晚年？"
+        }
+      ]
+    },
+    {
+      "id": "thirtyfive",
+      "kind": "life",
+      "age": 35,
+      "year": 2020,
+      "title": "三十五岁",
+      "era": {
+        "source": "抖音",
+        "hot": [
+          "疫情",
+          "直播带货",
+          "35 岁"
+        ]
+      },
+      "narration": "三十五岁，疫情来了。同学群里有人被裁，有人开始直播带货，有人回了老家。小满骑摩托来接你：你最近怎么样？",
+      "variants": [
+        {
+          "when": {
+            "flags": [
+              "child"
+            ]
+          },
+          "narration": "三十五岁，孩子上小学。家长群里有人@你，同学群里有人被裁。抖音上全是别人家的孩子。小满骑摩托来接你：你最近怎么样？"
+        },
+        {
+          "when": {
+            "flags": [
+              "divorced"
+            ]
+          },
+          "narration": "三十五岁，你离婚了。同学群里大家小心地绕开这个话题。抖音里在放“一个人也要好好生活”。小满骑摩托来接你：你最近怎么样？"
+        },
+        {
+          "when": {
+            "flags": [
+              "coder"
+            ]
+          },
+          "narration": "三十五岁，你被优化了。HR 说得很客气，工牌回收得很快。抖音上全是“35 岁退休”的段子。小满骑摩托来接你：你最近怎么样？"
+        },
+        {
+          "when": {
+            "flags": [
+              "factory_owner"
+            ]
+          },
+          "narration": "三十五岁，工厂的订单少了一半。你在车间站了很久，听见机器空转。小满骑摩托来接你：你最近怎么样？"
+        },
+        {
+          "when": {
+            "flags": [
+              "fisherman"
+            ]
+          },
+          "narration": "三十五岁，台风刚过，海面很平。你跟船出去，回来时码头没人。小满骑摩托来接你：你最近怎么样？"
+        },
+        {
+          "when": {
+            "flags": [
+              "school_teacher"
+            ]
+          },
+          "narration": "三十五岁，你带完一届毕业班。家长群里还在发感谢，你的嗓子已经哑了。小满骑摩托来接你：你最近怎么样？"
+        },
+        {
+          "when": {
+            "tags": {
+              "city": "东莞"
+            }
+          },
+          "narration": "三十五岁，你在东莞。同学群里，回来的人讲广州，留下的人讲孩子。小满骑摩托来接你：你最近怎么样？"
+        },
+        {
+          "when": {
+            "picks": {
+              "thirty": "factory_boss"
+            }
+          },
+          "narration": "三十五岁，你的工厂有三百人。同学会上有人叫你老板，你想起当年在车间站到腿肿。"
+        },
+        {
+          "when": {
+            "picks": {
+              "thirty": "sea_owner"
+            }
+          },
+          "narration": "三十五岁，你承包的那片海下了第一网。台风季你睡在码头，手机里全是风浪预警。"
+        },
+        {
+          "when": {
+            "picks": {
+              "thirty": "write"
+            }
+          },
+          "narration": "三十五岁，你出了两本书。版税不够还房贷，但有人在书店给你留了言。"
+        }
+      ],
+      "options": [
+        {
+          "id": "bigger",
+          "label": "继续向上，换更大的房子",
+          "desire": "money",
+          "canon": true,
+          "effects": {
+            "money": 16,
+            "health": -10,
+            "love": -4,
+            "freedom": -8,
+            "parents": -4,
+            "regret": 4
+          },
+          "flags": {
+            "exec": true,
+            "house": true
+          },
+          "note": "你换了大房子。客厅很大，回家的人很少。",
+          "noteVariants": [
+            {
+              "when": {
+                "flags": [
+                  "child"
+                ]
+              },
+              "note": "你换了大房子，孩子的房间朝南。"
+            },
+            {
+              "when": {
+                "flags": [
+                  "divorced"
+                ]
+              },
+              "note": "你换了大房子，一个人住。"
+            }
+          ],
+          "after": "搬家那天，师傅把最后一箱书抬进新客厅，问放哪。你在空房子里转了一圈，说：「随便。」整个下午你拆了六个箱子，才找到烧水壶。楼下在排队做核酸，队伍从物业门口拐到花坛。"
+        },
+        {
+          "id": "stop",
+          "label": "停下来，读书和旅行",
+          "desire": "freedom",
+          "canon": false,
+          "effects": {
+            "money": -12,
+            "health": 10,
+            "love": 4,
+            "freedom": 18,
+            "parents": 0,
+            "regret": -8
+          },
+          "flags": {
+            "sabbatical": true
+          },
+          "note": "你停了半年。去了几个一直想去的地方，读了几本一直没读的书。",
+          "after": "请完半年假，你坐高铁去湛江。邻座的大叔看你在读书，问：「出差啊？」你说不算。车过阳江时雨停了，你把书签夹在第四十七页，抬头看了很久的海边滩涂，直到广播报站。"
+        },
+        {
+          "id": "child",
+          "label": "要一个孩子",
+          "desire": "love",
+          "canon": false,
+          "effects": {
+            "money": -6,
+            "health": -2,
+            "love": 8,
+            "freedom": -6,
+            "parents": 6,
+            "regret": -2
+          },
+          "flags": {
+            "child": true
+          },
+          "requires": {
+            "flags": [
+              "married"
+            ],
+            "reason": "你没有结婚"
+          },
+          "note": "你们要了一个孩子。产检、胎教、名字，一样一样来。",
+          "after": "产检那天，你第一次听见胎心，像小火车。他站在走廊里，手不知道怎么放。"
+        },
+        {
+          "id": "parents",
+          "label": "把父母接来，或者回去",
+          "desire": "parents",
+          "canon": false,
+          "effects": {
+            "money": -4,
+            "health": 0,
+            "love": 8,
+            "freedom": -4,
+            "parents": 18,
+            "regret": -2
+          },
+          "flags": {
+            "came_home": true
+          },
+          "note": "你把父母接到了身边，或者把自己接回了他们身边。",
+          "after": "回家住的第二周，你教妈妈用健康码。她举着手机对屏幕晃，爸爸站在门口说：「慢点，别急。」三个人在客厅站了半小时，码才变绿。那天晚上妈妈煮了糖水，多放了一勺糖。"
+        },
+        {
+          "id": "away",
+          "label": "一个人去更远的地方",
+          "desire": "freedom",
+          "canon": false,
+          "effects": {
+            "money": 0,
+            "health": 0,
+            "love": -8,
+            "freedom": 22,
+            "parents": -8,
+            "regret": 12
+          },
+          "tags": {
+            "city": "远方"
+          },
+          "flags": {
+            "away": true,
+            "single": true
+          },
+          "note": "你去了更远的地方。没有人送机，也没有人催你回来。",
+          "after": "辞职第三个月，你在丽江租下一间带院子的房。房东收完押金，问：「住多久？」你说不知道。她笑了笑：「那先交三个月。」院子里晒着别人的被子，你把自己的箱子拎上二楼。"
+        },
+        {
+          "id": "business",
+          "label": "和老朋友做小生意",
+          "desire": "money",
+          "canon": false,
+          "effects": {
+            "money": 10,
+            "health": -4,
+            "love": 6,
+            "freedom": -4,
+            "parents": 5,
+            "regret": -2
+          },
+          "tags": {
+            "job": "小生意"
+          },
+          "flags": {
+            "shop": true,
+            "friend": true
+          },
+          "note": "你和老朋友开了一家小店。赚得不多，但每天有人一起吃饭。",
+          "after": "店面的卷闸门是你们自己刷的。小满蹲在马路牙子上点烟，说：「第一年别想着赚，先把人认全。」油漆没干，你们隔着一条街吃盒饭，他数着过路的人。电风扇是二手的，转起来响。"
+        },
+        {
+          "id": "sell_house",
+          "label": "卖掉房子，去旅行",
+          "desire": "freedom",
+          "canon": false,
+          "effects": {
+            "money": -6,
+            "health": 6,
+            "love": 0,
+            "freedom": 22,
+            "parents": -8,
+            "regret": -4
+          },
+          "flags": {
+            "sold_house": true,
+            "travel": true
+          },
+          "requires": {
+            "flags": [
+              "house"
+            ],
+            "reason": "你没有房子可卖"
+          },
+          "note": "你卖了房子，去了很多地方。你没有再买房子，也没有再问自己值不值。",
+          "after": "过户那天，买家把钥匙在手里掂了掂，问：「真不后悔？」你说不急。出门你把最后两箱东西塞进后备箱，盖压了三次才关上，后视镜里那栋楼越来越小。车里还留着没洗的坐垫。"
+        },
+        {
+          "id": "divorce",
+          "label": "离婚",
+          "desire": "freedom",
+          "canon": false,
+          "effects": {
+            "money": -8,
+            "health": -2,
+            "love": -20,
+            "freedom": 14,
+            "parents": -4,
+            "regret": 18
+          },
+          "flags": {
+            "divorced": true
+          },
+          "unset": [
+            "married"
+          ],
+          "requires": {
+            "flags": [
+              "married"
+            ],
+            "reason": "你没有结婚"
+          },
+          "note": "你离了婚。房子归了对方，你搬进了一间小公寓。",
+          "noteVariants": [
+            {
+              "when": {
+                "flags": [
+                  "child"
+                ]
+              },
+              "note": "你离了婚，孩子跟了对方。"
+            }
+          ],
+          "goto": "after_divorce",
+          "after": "从民政局出来，阳光很白。你们在门口各自扫码取了单车，她说：「孩子的补习费我转你一半。」你说好，然后往反方向骑。骑到第三个路口，你才想起伞还在她那里。"
+        },
+        {
+          "id": "stay",
+          "label": "为了家，把这段婚姻过下去",
+          "desire": "love",
+          "canon": false,
+          "effects": {
+            "money": 0,
+            "health": 0,
+            "love": 4,
+            "freedom": -10,
+            "parents": 6,
+            "regret": 20
+          },
+          "flags": {
+            "stayed": true
+          },
+          "requires": {
+            "flags": [
+              "married"
+            ],
+            "reason": "你没有结婚"
+          },
+          "note": "你没有离婚。你们把日子过成了另一种样子。",
+          "noteVariants": [
+            {
+              "when": {
+                "flags": [
+                  "child"
+                ]
+              },
+              "note": "你没有离婚。孩子在中间，你们谁都没有先开口。"
+            }
+          ],
+          "after": "那天晚上你们照常吃饭。电视开着，谁也没提那件事。她把孩子的作业本收进书包，说：「周末我妈来，你别说漏嘴。」你嗯了一声，去阳台把晾了两天的衣服收下来。"
+        }
+      ],
+      "depth": 7
+    },
+    {
+      "id": "mirror_3",
+      "kind": "question",
+      "age": 36,
+      "year": 2021,
+      "title": "拷问 · 重来",
+      "era": {
+        "source": "热搜",
+        "hot": [
+          "双减",
+          "裁员",
+          "碳中和"
+        ]
+      },
+      "narration": "2021 年，你翻到十八岁那张志愿表。纸已经黄了，上面的字还很清楚。如果只能改一步，你改哪一步？",
+      "options": [
+        {
+          "id": "school",
+          "label": "改志愿表。换学校，换城市。",
+          "desire": "freedom",
+          "canon": false,
+          "effects": {
+            "money": 0,
+            "health": 0,
+            "love": 0,
+            "freedom": 0,
+            "parents": 0,
+            "regret": 0
+          },
+          "flags": {
+            "rewind_school": true
+          },
+          "note": "你把十八岁那张表，重新摊开了一次。",
+          "after": "饭桌上摊着那张志愿表，妈妈端汤过来看了一眼：「都过去这么久了。」你用笔把「广州」两个字描了一遍，描得纸有点毛。晚上你查了那所学校当年的分数线，看到十一点。"
+        },
+        {
+          "id": "love",
+          "label": "改那个人。追回，或好好告别。",
+          "desire": "love",
+          "canon": false,
+          "effects": {
+            "money": 0,
+            "health": 0,
+            "love": 0,
+            "freedom": 0,
+            "parents": 0,
+            "regret": 0
+          },
+          "flags": {
+            "rewind_love": true
+          },
+          "note": "你终于承认，有些人你一直没有放下。",
+          "after": "深夜你把阿远的对话框翻到最上面，删了又打，最后发出去「在吗」。第二天中午阿远回：「在。你那边下雨吗？」你抬头看窗外，雨正下在东莞。你放下手机，下楼吃了碗面。"
+        },
+        {
+          "id": "none",
+          "label": "都不改。那些错也是我。",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": 0,
+            "health": 0,
+            "love": 0,
+            "freedom": 0,
+            "parents": 0,
+            "regret": -2
+          },
+          "flags": {
+            "no_rewind": true
+          },
+          "note": "你不再想回到任何一天。",
+          "after": "志愿表折回原来的折痕，塞进书柜最上层，压在一摞旧相册底下。小满发来语音：「周末钓鱼去不去？」你回了个「去」，把柜门推上，又拉开看了一眼。书柜门有点卡，你抬起一角才合上。"
+        }
+      ],
+      "depth": 8,
+      "variants": [
+        {
+          "when": {
+            "flags": [
+              "came_home"
+            ]
+          },
+          "narration": "2018 年，你在东莞。你翻到十八岁那张志愿表，纸已经黄了。如果只能改一步，你改哪一步？"
+        },
+        {
+          "when": {
+            "flags": [
+              "away"
+            ]
+          },
+          "narration": "2018 年，你在另一个城市。你翻到十八岁那张志愿表，纸已经黄了。如果只能改一步，你改哪一步？"
+        },
+        {
+          "when": {
+            "flags": [
+              "coder"
+            ]
+          },
+          "narration": "2018 年，你被裁过一次。你翻到十八岁那张志愿表，纸已经黄了。如果只能改一步，你改哪一步？"
+        }
+      ]
+    },
+    {
+      "id": "forty",
+      "kind": "life",
+      "age": 41,
+      "year": 2026,
+      "title": "四十一岁",
+      "era": {
+        "source": "热搜",
+        "hot": [
+          "AI",
+          "出海",
+          "银发"
+        ]
+      },
+      "narration": "四十一岁，同学群里有人发了旧照片，十八岁的你站在东莞一中的操场上，晒得很黑。群里在聊 AI、裁员和孩子的中考。你忽然想：如果当年……",
+      "variants": [
+        {
+          "when": {
+            "flags": [
+              "child"
+            ]
+          },
+          "narration": "四十一岁，孩子上了初中。你翻到一张旧照片，十八岁的自己站在东莞一中的操场上。家长群在讨论中考，同学群在聊 AI 和裁员。你忽然想：如果当年……"
+        },
+        {
+          "when": {
+            "flags": [
+              "married"
+            ]
+          },
+          "narration": "四十一岁，婚姻还在。你们很少吵架，也很少说话。群里在聊 AI 和裁员，你翻到一张十八岁的旧照片。你忽然想：如果当年……"
+        },
+        {
+          "when": {
+            "flags": [
+              "single"
+            ]
+          },
+          "narration": "四十一岁，你一个人住。房子不大，收拾得很干净。群里在聊 AI 和裁员，你翻到一张十八岁的旧照片。你忽然想：如果当年……"
+        },
+        {
+          "when": {
+            "flags": [
+              "factory_owner"
+            ]
+          },
+          "narration": "四十一岁，工厂换了新设备，车间里没几个人。你站在流水线尽头，想起华强北那个柜台。群里在聊 AI 和裁员。"
+        },
+        {
+          "when": {
+            "flags": [
+              "coder"
+            ]
+          },
+          "narration": "四十一岁，你已经很久不写代码了。新来的年轻人用 AI 半天做完你当年一周的活。群里在聊裁员，你翻到一张旧照片。"
+        },
+        {
+          "when": {
+            "flags": [
+              "fisherman"
+            ]
+          },
+          "narration": "四十一岁，台风季还没到，你在码头补网。群里在聊 AI 和裁员，你想起第一次出海吐了一路。你翻到一张旧照片。"
+        },
+        {
+          "when": {
+            "flags": [
+              "glamour"
+            ]
+          },
+          "narration": "四十一岁，你还在广告公司。客户换了一茬又一茬，你学会了在四十岁化妆。群里在聊 AI 和裁员，你翻到一张旧照片。"
+        },
+        {
+          "when": {
+            "picks": {
+              "thirtyfive": "divorce"
+            }
+          },
+          "narration": "四十一岁，你离婚三年了。同学群里有人发了旧照片，你看了很久才认出自己。"
+        },
+        {
+          "when": {
+            "picks": {
+              "thirtyfive": "stay"
+            }
+          },
+          "narration": "四十一岁，你的婚姻还在。你们很少吵架，也很少说话，像两个配合久了的同事。"
+        },
+        {
+          "when": {
+            "picks": {
+              "thirtyfive": "away"
+            }
+          },
+          "narration": "四十一岁，你在另一个半球。群里在聊 AI 和裁员，你隔着时差看完了所有消息，一条也没回。"
+        }
+      ],
+      "options": [
+        {
+          "id": "crown",
+          "label": "继续往上，走到台前",
+          "desire": "money",
+          "canon": true,
+          "effects": {
+            "money": 18,
+            "health": -12,
+            "love": -6,
+            "freedom": -6,
+            "parents": -6,
+            "regret": 4
+          },
+          "tags": {
+            "job": "上市"
+          },
+          "flags": {
+            "ipo": true
+          },
+          "requires": {
+            "any": [
+              {
+                "flags": [
+                  "founder"
+                ]
+              },
+              {
+                "flags": [
+                  "manager"
+                ]
+              },
+              {
+                "flags": [
+                  "fear_poor"
+                ]
+              }
+            ],
+            "reason": "你既没有自己的公司，也没有走到能上台的位置"
+          },
+          "note": "公司上市那天，你站在台上，听见钟声。",
+          "noteVariants": [
+            {
+              "when": {
+                "flags": [
+                  "coder"
+                ]
+              },
+              "note": "公司上市，你想起第一行代码。"
+            },
+            {
+              "when": {
+                "flags": [
+                  "bank"
+                ]
+              },
+              "note": "公司上市，你想起第一次冲存款的年底。"
+            }
+          ],
+          "after": "钟声停得比你想象中快。下台时有人往你怀里塞花，老周在通道口等着，说：「当年那份周报，你还记得怎么写吗？」你说记得，他笑了笑，把水瓶递过来，没再问。",
+          "afterVariants": [
+            {
+              "when": {
+                "flags": [
+                  "founder"
+                ]
+              },
+              "after": "敲钟那天，你站在台上，听见钟声。台下有人鼓掌，你在人群里找老周，没找到。"
+            },
+            {
+              "when": {
+                "flags": [
+                  "manager"
+                ]
+              },
+              "after": "集团年会，你上台领奖。灯光很亮，你念完感谢名单，发现没有一个名字是家人。"
+            },
+            {
+              "when": {
+                "flags": [
+                  "fear_poor"
+                ]
+              },
+              "after": "你把攒了半辈子的钱投进一个项目。签字那天手有点抖，你想：这次不能再穷回去。"
+            }
+          ]
+        },
+        {
+          "id": "write",
+          "label": "把写作这件事做一辈子",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -10,
+            "health": 6,
+            "love": 2,
+            "freedom": 14,
+            "parents": -4,
+            "regret": -10
+          },
+          "tags": {
+            "job": "作家"
+          },
+          "flags": {
+            "writer_life": true
+          },
+          "requires": {
+            "any": [
+              {
+                "flags": [
+                  "writer"
+                ]
+              },
+              {
+                "flags": [
+                  "fear_waste"
+                ]
+              }
+            ],
+            "reason": "你还没有开始写，也还没有承认自己想写"
+          },
+          "note": "你开始写那本一直想写的书。",
+          "noteVariants": [
+            {
+              "when": {
+                "flags": [
+                  "newsroom"
+                ]
+              },
+              "note": "你写了二十年别人的故事，终于开始写自己的。"
+            }
+          ],
+          "after": "签完图书合同，编辑把交稿日期写在便笺上，贴到你的显示器边：「九个月，别拖。」你在文档里敲下第一行，删掉，又敲一遍。窗外天黑下来，楼下的肠粉店开始收摊。"
+        },
+        {
+          "id": "paint",
+          "label": "办一次画展",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -8,
+            "health": 4,
+            "love": 2,
+            "freedom": 12,
+            "parents": -6,
+            "regret": -8
+          },
+          "tags": {
+            "job": "画家"
+          },
+          "flags": {
+            "painter_life": true
+          },
+          "requires": {
+            "any": [
+              {
+                "flags": [
+                  "painter2"
+                ]
+              },
+              {
+                "flags": [
+                  "painter"
+                ]
+              },
+              {
+                "flags": [
+                  "art"
+                ]
+              }
+            ],
+            "reason": "你很久没有画画了"
+          },
+          "note": "你办了第一次画展。来的人不多，但都是真的。",
+          "noteVariants": [
+            {
+              "when": {
+                "flags": [
+                  "studio"
+                ]
+              },
+              "note": "你从画室代课画到自己的画展。"
+            }
+          ],
+          "after": "布展到夜里十一点，画廊老板指着一幅小画问：「这张卖不卖？」你说不卖。她还是把价签挂上去，标价写得比你说的多一个零。你站在梯子上，把射灯往下压了两寸。"
+        },
+        {
+          "id": "family",
+          "label": "陪孩子长大",
+          "desire": "love",
+          "canon": false,
+          "effects": {
+            "money": -4,
+            "health": 2,
+            "love": 14,
+            "freedom": -6,
+            "parents": 6,
+            "regret": -6
+          },
+          "flags": {
+            "family": true
+          },
+          "requires": {
+            "flags": [
+              "child"
+            ],
+            "reason": "你没有孩子"
+          },
+          "note": "你开始接送孩子。你缺席的那些年，正在一点点补回来。",
+          "after": "开学第一天，你把车停在校门口第二棵树下。孩子下车前说：「我自己进去就行。」你还是跟到校门，被保安拦在外面，看着那个书包一晃一晃上了台阶，拐个弯就不见了。"
+        },
+        {
+          "id": "sea_life",
+          "label": "回东莞，造一条自己的船",
+          "desire": "freedom",
+          "canon": false,
+          "effects": {
+            "money": -10,
+            "health": 2,
+            "love": 4,
+            "freedom": 12,
+            "parents": 8,
+            "regret": -6
+          },
+          "tags": {
+            "city": "东莞",
+            "job": "船"
+          },
+          "flags": {
+            "sea_life": true
+          },
+          "requires": {
+            "any": [
+              {
+                "flags": [
+                  "fisherman"
+                ]
+              },
+              {
+                "flags": [
+                  "sea_owner"
+                ]
+              },
+              {
+                "flags": [
+                  "ocean"
+                ]
+              }
+            ],
+            "reason": "你没有真正下过海"
+          },
+          "note": "你回东莞，造了一条自己的船。下水那天，爸爸在岸上站了很久。",
+          "noteVariants": [
+            {
+              "when": {
+                "flags": [
+                  "sea_owner"
+                ]
+              },
+              "note": "你回东莞，把承包的那片海交给别人，自己造船。"
+            }
+          ],
+          "after": "船台在虎门新湾，龙骨立起来的那天早上，爸爸蹲在沙地上抽烟。他敲了敲钢板，说：「焊缝再走一遍，别省。」你把焊机的线拖过去，接上，火点起来的时候他站远了看。你焊到第三根，他回家拿了副手套来。"
+        },
+        {
+          "id": "hometown",
+          "label": "回东莞，开一间小店",
+          "desire": "parents",
+          "canon": false,
+          "effects": {
+            "money": -2,
+            "health": 6,
+            "love": 8,
+            "freedom": 4,
+            "parents": 14,
+            "regret": -6
+          },
+          "tags": {
+            "city": "东莞",
+            "job": "小店"
+          },
+          "flags": {
+            "shop_home": true
+          },
+          "requires": {
+            "any": [
+              {
+                "tags": {
+                  "city": "东莞"
+                }
+              },
+              {
+                "flags": [
+                  "shop"
+                ]
+              },
+              {
+                "flags": [
+                  "came_home"
+                ]
+              },
+              {
+                "flags": [
+                  "school_teacher"
+                ]
+              },
+              {
+                "flags": [
+                  "fisherman"
+                ]
+              },
+              {
+                "flags": [
+                  "sea_owner"
+                ]
+              },
+              {
+                "flags": [
+                  "civil"
+                ]
+              },
+              {
+                "flags": [
+                  "linjiang"
+                ]
+              }
+            ],
+            "reason": "东莞已经没有你的位置"
+          },
+          "note": "你回东莞开了一间小店。门口有一棵槐树。",
+          "noteVariants": [
+            {
+              "when": {
+                "flags": [
+                  "shop"
+                ]
+              },
+              "note": "你回东莞，把当年那间小店又盘了下来。"
+            }
+          ],
+          "after": "盘下店面那天，你先量了门口的槐树，怕招牌挡住它。小满骑着摩托送来两箱货，说：「这条街以前有家糖水铺，你还记得吧？」你点点头，他就不说话了，帮你把箱子搬进去。"
+        },
+        {
+          "id": "south",
+          "label": "一个人去南半球",
+          "desire": "freedom",
+          "canon": false,
+          "effects": {
+            "money": -8,
+            "health": 2,
+            "love": -6,
+            "freedom": 20,
+            "parents": -8,
+            "regret": 4
+          },
+          "tags": {
+            "city": "南半球"
+          },
+          "flags": {
+            "south": true
+          },
+          "requires": {
+            "any": [
+              {
+                "flags": [
+                  "single"
+                ]
+              },
+              {
+                "flags": [
+                  "divorced"
+                ]
+              },
+              {
+                "flags": [
+                  "away"
+                ]
+              }
+            ],
+            "reason": "你身边还有人，走不开"
+          },
+          "note": "你一个人去了南半球。没有人认识你。",
+          "after": "落地悉尼的第三天，你在超市把牛奶的价钱换算成人民币。房东发来消息：「马桶修好了，水费记得分摊。」你把手机揣进兜里，拎着牛奶走了四站路，天蓝得有点假。"
+        },
+        {
+          "id": "find_ayuan",
+          "label": "去找阿远",
+          "desire": "love",
+          "canon": false,
+          "effects": {
+            "money": -6,
+            "health": 0,
+            "love": 18,
+            "freedom": 6,
+            "parents": -6,
+            "regret": -6
+          },
+          "tags": {
+            "partner": "阿远"
+          },
+          "flags": {
+            "reunited": true,
+            "ayuan": true
+          },
+          "requires": {
+            "any": [
+              {
+                "flags": [
+                  "rewind_love"
+                ],
+                "notFlags": [
+                  "married"
+                ]
+              },
+              {
+                "flags": [
+                  "fear_alone"
+                ],
+                "notFlags": [
+                  "married"
+                ]
+              }
+            ],
+            "reason": "你已经成家，或者没有选“改那个人”"
+          },
+          "note": "你去找了阿远。你们坐在一家旧咖啡馆里，谁都没有先说这些年。",
+          "noteVariants": [
+            {
+              "when": {
+                "flags": [
+                  "ld"
+                ]
+              },
+              "note": "你们异地了十几年，这次你没有再让对方等。"
+            }
+          ],
+          "after": "咖啡馆的挂钟慢了七分钟。服务员过来问喝什么，阿远说：「美式，不加冰，以前就这样。」你说你现在喝茶了。阿远把菜单合上，又打开，说：「那我也换。」窗外的树影落在桌上，挪了半寸。",
+          "afterVariants": [
+            {
+              "when": {
+                "flags": [
+                  "ld"
+                ]
+              },
+              "after": "你们约在火车站旁边那家旧咖啡馆。她比视频里瘦，进门先说了句：你头发白了。"
+            }
+          ]
+        },
+        {
+          "id": "school_again",
+          "label": "重新去读一次书",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -14,
+            "health": 2,
+            "love": 0,
+            "freedom": 10,
+            "parents": -2,
+            "regret": -8
+          },
+          "tags": {
+            "job": "学生"
+          },
+          "flags": {
+            "restart": true,
+            "student": true
+          },
+          "requires": {
+            "flags": [
+              "rewind_school"
+            ],
+            "reason": "你没有选“改志愿表”"
+          },
+          "note": "你重新去读了一次书。这一次，你不再为别人读。",
+          "after": "报到那天，你在教务系统里查到自己的班号。走廊上有人塞传单，问：「老师，您找哪个教室？」你说你是新生。对方愣了一下，把传单收回去又递出来，说：「那这个给您。」"
+        },
+        {
+          "id": "peace",
+          "label": "把这一步走完",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": 0,
+            "health": 4,
+            "love": 4,
+            "freedom": 2,
+            "parents": 4,
+            "regret": -8
+          },
+          "flags": {
+            "peace": true
+          },
+          "requires": {
+            "flags": [
+              "no_rewind"
+            ],
+            "reason": "你还在想如果"
+          },
+          "note": "你决定把这一步走完。",
+          "after": "周一早上八点半，你照常到公司，把上周的报表打印出来。新来的实习生在复印机前等你，问：「这个表要填到哪年？」你说：「填到我走。」他哦了一声，把纸接过去，边角对齐了两次。",
+          "afterVariants": [
+            {
+              "when": {
+                "flags": [
+                  "fisherman"
+                ]
+              },
+              "after": "你把船绳多绕了一圈，坐在船头抽烟。海面很平，你第一次没算明天的油钱。"
+            },
+            {
+              "when": {
+                "flags": [
+                  "school_teacher"
+                ]
+              },
+              "after": "你把最后一本作业批完，红笔盖上。办公室里只剩你一个人，窗外学生在跑。"
+            }
+          ]
+        },
+        {
+          "id": "vow",
+          "label": "去做一件没有人知道的事",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -4,
+            "health": 4,
+            "love": 4,
+            "freedom": 8,
+            "parents": 0,
+            "regret": -8
+          },
+          "flags": {
+            "vow": true
+          },
+          "requires": {
+            "flags": [
+              "authentic"
+            ],
+            "reason": "你还没有承认，有些事不需要被看见"
+          },
+          "note": "你去做了一件没有人知道的事。它没有让你出名，但让你睡得很好。",
+          "after": "你去了趟医院，把造血干细胞登记表填完。护士问：「留个手机号吧，有消息好找人。」你写了家里的座机。走出门诊楼，天还没亮透，扫街的人在扫落叶，你站在路边等了一班早班公交。"
+        },
+        {
+          "id": "settle",
+          "label": "就这样，把日子过下去",
+          "desire": "parents",
+          "canon": false,
+          "effects": {
+            "money": 10,
+            "health": 6,
+            "love": 6,
+            "freedom": 6,
+            "parents": 6,
+            "regret": -6
+          },
+          "flags": {
+            "settle": true
+          },
+          "note": "你不再问如果。",
+          "noteVariants": [
+            {
+              "when": {
+                "flags": [
+                  "fisherman"
+                ]
+              },
+              "note": "你把船靠岸，不再问如果。"
+            },
+            {
+              "when": {
+                "flags": [
+                  "coder"
+                ]
+              },
+              "note": "你把工牌收进抽屉，不再问如果。"
+            },
+            {
+              "when": {
+                "flags": [
+                  "factory_owner"
+                ]
+              },
+              "note": "你把工厂交给别人，不再问如果。"
+            }
+          ],
+          "after": "下班路过菜市场，你买了半只烧鹅。摊主问：「家里几个人？」你说两个。回到家你把烧鹅切好，摆了两双筷子，电视调到新闻，声音开得比平时大一点。锅里的汤还热着，你没关火。",
+          "afterVariants": [
+            {
+              "when": {
+                "flags": [
+                  "single"
+                ]
+              },
+              "after": "你把最后一箱书搬进新家。两双筷子只摆了一双，你把另一双收进抽屉，说：留着，万一有人来。"
+            },
+            {
+              "when": {
+                "flags": [
+                  "fisherman"
+                ]
+              },
+              "after": "你把船靠岸，把网收进仓。码头上有人问你还出不出海，你说：不出了，够了。"
+            },
+            {
+              "when": {
+                "flags": [
+                  "coder"
+                ]
+              },
+              "after": "你把工牌从抽屉里拿出来看了看，又放回去。电脑还开着，屏幕上是没关掉的代码。"
+            }
+          ]
+        },
+        {
+          "id": "gamble",
+          "label": "把一切押上最后一次",
+          "desire": "money",
+          "canon": false,
+          "effects": {
+            "money": 14,
+            "health": -18,
+            "love": -8,
+            "freedom": 8,
+            "parents": -6,
+            "regret": 28
+          },
+          "flags": {
+            "gamble": true
+          },
+          "note": "你押上了最后一点退路。",
+          "after": "抵押合同最后一页按完手印，客户经理把回单递过来：「这钱最快周三到。」你在停车场坐了二十分钟，给合伙人发消息：钱到了。然后走楼梯上楼，一层一层，没坐电梯。"
+        }
+      ],
+      "depth": 9,
+      "end": true
+    },
+    {
+      "id": "repeat_year",
+      "kind": "life",
+      "depth": 2,
+      "age": 19,
+      "year": 2004,
+      "title": "复读班",
+      "era": {
+        "source": "教室",
+        "hot": [
+          "复读",
+          "题海",
+          "同桌"
+        ]
+      },
+      "narration": "九月，复读班开学。六十八个人，你坐在最后一排。老师在黑板上写：距高考还有 278 天。",
+      "next": "first_job",
+      "options": [
+        {
+          "id": "grind",
+          "label": "死磕一年",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": 0,
+            "health": -8,
+            "love": 0,
+            "freedom": -6,
+            "parents": 4,
+            "regret": -2
+          },
+          "flags": {
+            "repeat_grind": true,
+            "cs": true
+          },
+          "note": "你每天六点起，十二点睡。第二次高考，你比上次多了八十分，报了计算机。",
+          "after": "第二次进考场那天，你在门口看见去年坐你前排的女生。她朝你点了下头，谁都没说话。考完最后一科，你把笔袋扔进垃圾桶，走了两站路才想起来捡。"
+        },
+        {
+          "id": "art",
+          "label": "改考美术",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -8,
+            "health": 0,
+            "love": 0,
+            "freedom": 10,
+            "parents": -8,
+            "regret": -4
+          },
+          "flags": {
+            "repeat_art": true,
+            "art": true
+          },
+          "note": "你改考美术。画室老师说：你起步太晚。你说：那就晚。",
+          "after": "画室在城中村二楼，楼下是肠粉店，蒸汽一直往上飘。老师把你的素描挂在墙上，看了很久，说：「这张有股狠劲。」你没听懂，但记住了。"
+        },
+        {
+          "id": "quit",
+          "label": "不读了，去打工",
+          "desire": "money",
+          "canon": false,
+          "effects": {
+            "money": 4,
+            "health": 0,
+            "love": 0,
+            "freedom": 8,
+            "parents": -10,
+            "regret": 6
+          },
+          "flags": {
+            "repeat_work": true
+          },
+          "note": "你没再考，去了东莞的厂。第一个月工资寄回家一半。",
+          "after": "你进厂第一天，工牌上的照片是复读时拍的，头发很短。线长看了一眼，说：「学生仔？」你说：「不是了。」他把手套扔给你，让你去后段。",
+          "goto": "factory_floor"
+        }
+      ],
+      "branch": true
+    },
+    {
+      "id": "factory_floor",
+      "kind": "life",
+      "depth": 2,
+      "age": 22,
+      "year": 2007,
+      "title": "流水线",
+      "era": {
+        "source": "车间",
+        "hot": [
+          "东莞",
+          "流水线",
+          "加班"
+        ]
+      },
+      "narration": "进厂第三周，你被调到夜班。凌晨两点的车间只剩机器声，线长说：别打瞌睡，一停就扣钱。",
+      "next": "mirror_1",
+      "options": [
+        {
+          "id": "overtime",
+          "label": "留下来加班",
+          "desire": "money",
+          "canon": false,
+          "effects": {
+            "money": 10,
+            "health": -8,
+            "love": 0,
+            "freedom": -6,
+            "parents": 0,
+            "regret": 2
+          },
+          "flags": {
+            "line_overtime": true
+          },
+          "note": "你留了下来。加班费是真的，困也是真的。",
+          "after": "第一个月发工资，你在宿舍数了三遍。给家里转了两千，剩下的一千二，你买了一双不会磨脚的鞋。第二天上班，你走路的姿势都变了。"
+        },
+        {
+          "id": "skill",
+          "label": "去学调机",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -2,
+            "health": -2,
+            "love": 0,
+            "freedom": 4,
+            "parents": 0,
+            "regret": -4
+          },
+          "flags": {
+            "line_skill": true
+          },
+          "note": "你跟着老师傅学调机。半年后，机器响一声你就知道哪里卡了。",
+          "after": "老师傅把万用表塞给你，说：「记住，先断电。」他手上有三道旧疤，说都是年轻时急着修机留下的。你点头，把这句话写在工牌背面。"
+        },
+        {
+          "id": "leave",
+          "label": "辞工",
+          "desire": "freedom",
+          "canon": false,
+          "effects": {
+            "money": -2,
+            "health": 2,
+            "love": 0,
+            "freedom": 8,
+            "parents": -4,
+            "regret": 2
+          },
+          "flags": {
+            "line_leave": true
+          },
+          "note": "你辞了工。走出厂门那天，你第一次在白天看见东莞。",
+          "after": "走出厂门，保安问你还回不回来。你说不知道。他笑了一下，把门禁卡收了，说：「卡里还有三十块，记得退。」你走到公交站，才发现自己没拿行李。"
+        }
+      ],
+      "branch": true
+    },
+    {
+      "id": "sea_training",
+      "kind": "life",
+      "depth": 2,
+      "age": 22,
+      "year": 2007,
+      "title": "第一次出海",
+      "era": {
+        "source": "码头",
+        "hot": [
+          "台风",
+          "渔船",
+          "咸水歌"
+        ]
+      },
+      "narration": "出海第七天，你开始不晕了。爸爸让你掌舵，说：看前面，别看脚下。",
+      "next": "mirror_1",
+      "options": [
+        {
+          "id": "stay",
+          "label": "留在船上",
+          "desire": "parents",
+          "canon": false,
+          "effects": {
+            "money": 2,
+            "health": -4,
+            "love": 0,
+            "freedom": -4,
+            "parents": 6,
+            "regret": -2
+          },
+          "flags": {
+            "sea_stay": true
+          },
+          "note": "你留在了船上。你学会了看云，也学会了看爸爸的脸色。",
+          "after": "第一网鱼上来，爸爸让你先挑。你挑了一条最小的，他看了一眼，没说话。回港时他把那条鱼煮了，说：「会挑小的，才会看海。」"
+        },
+        {
+          "id": "quit",
+          "label": "晕船，回岸",
+          "desire": "health",
+          "canon": false,
+          "effects": {
+            "money": 0,
+            "health": 2,
+            "love": 0,
+            "freedom": 6,
+            "parents": -6,
+            "regret": 4
+          },
+          "flags": {
+            "sea_quit": true
+          },
+          "note": "你吐了三天，回了岸。爸爸没说什么，只是把救生衣收了起来。",
+          "after": "回岸那天，爸爸把救生衣晾在船头。你站在码头，看他一个人把船开出去。发动机的声音越来越小，你在原地站到天黑。"
+        },
+        {
+          "id": "video",
+          "label": "把海上拍成视频",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": 4,
+            "health": 0,
+            "love": 4,
+            "freedom": 6,
+            "parents": 0,
+            "regret": -2
+          },
+          "flags": {
+            "sea_video": true
+          },
+          "note": "你开始拍海。第一条视频有八百个人看。",
+          "after": "第一条视频有八百个人看，评论区有人说：这海真蓝。你把手机递给爸爸，他看了很久，问：「这能赚钱？」你说不知道。他把手机还给你，说：「那就多拍点。」"
+        }
+      ],
+      "branch": true
+    },
+    {
+      "id": "startup_round",
+      "kind": "life",
+      "depth": 5,
+      "age": 31,
+      "year": 2016,
+      "title": "账上三个月",
+      "era": {
+        "source": "创业园",
+        "hot": [
+          "融资",
+          "裁员",
+          "共享经济"
+        ]
+      },
+      "narration": "融资没谈成的那周，合伙人把电脑搬到客厅。你们开始算账上还能撑几天。",
+      "next": "mirror_2",
+      "options": [
+        {
+          "id": "raise",
+          "label": "去融资",
+          "desire": "money",
+          "canon": false,
+          "effects": {
+            "money": 6,
+            "health": -6,
+            "love": 0,
+            "freedom": -4,
+            "parents": 0,
+            "regret": 2
+          },
+          "flags": {
+            "raised": true
+          },
+          "note": "你跑了三十家机构。第二十九家给了 term sheet。",
+          "after": "签完 term sheet 那晚，你和合伙人在楼下吃烧烤。他喝多了，说：「终于能发下个月工资了。」你笑着点头，心里算的是下一轮什么时候到账。"
+        },
+        {
+          "id": "cut",
+          "label": "裁员",
+          "desire": "money",
+          "canon": false,
+          "effects": {
+            "money": 4,
+            "health": -2,
+            "love": -6,
+            "freedom": 0,
+            "parents": 0,
+            "regret": 4
+          },
+          "flags": {
+            "cut_team": true
+          },
+          "note": "你裁了一半的人。走的那天，有人在楼下抽烟抽了很久。",
+          "after": "被裁的那个同事收东西时，把工位上的绿萝留给了你。你说对不起，他说：「没事，我也不想干了。」他走后，你把绿萝浇了水，发现盆底压着一张没交的报销单。"
+        },
+        {
+          "id": "close",
+          "label": "关掉，回去上班",
+          "desire": "self",
+          "canon": false,
+          "effects": {
+            "money": -4,
+            "health": 4,
+            "love": 0,
+            "freedom": -6,
+            "parents": 0,
+            "regret": -4
+          },
+          "flags": {
+            "closed_startup": true
+          },
+          "note": "你把公司关了，回去上班。你把工牌挂在门口，像挂一件旧衣服。",
+          "after": "你把公司最后一批货搬下楼，收废品的称了称，给了你一百七。你拿着钱站在路边，给合伙人转了一半，备注写：散伙饭。"
+        }
+      ],
+      "branch": true
+    },
+    {
+      "id": "after_divorce",
+      "kind": "life",
+      "depth": 7,
+      "age": 36,
+      "year": 2021,
+      "title": "离婚后的第一个春节",
+      "era": {
+        "source": "出租屋",
+        "hot": [
+          "离婚",
+          "春节",
+          "一个人"
+        ]
+      },
+      "narration": "离婚手续办完的第二个月，你搬进新租的房子。房东问：一个人住？你说：嗯。",
+      "next": "mirror_3",
+      "options": [
+        {
+          "id": "home",
+          "label": "回父母家",
+          "desire": "parents",
+          "canon": false,
+          "effects": {
+            "money": -2,
+            "health": 0,
+            "love": 0,
+            "freedom": -2,
+            "parents": 8,
+            "regret": -2
+          },
+          "flags": {
+            "divorce_home": true
+          },
+          "note": "你回了父母家。妈妈做了很多菜，谁都没有提那件事。",
+          "after": "妈妈把红包塞进你枕头底下。你半夜摸到，厚度像小时候的压岁钱。第二天你走的时候，她把腊肠、鸡蛋、一罐咸菜塞满你的后备箱。"
+        },
+        {
+          "id": "stay",
+          "label": "留在城里",
+          "desire": "freedom",
+          "canon": false,
+          "effects": {
+            "money": 0,
+            "health": 0,
+            "love": -4,
+            "freedom": 6,
+            "parents": 0,
+            "regret": 2
+          },
+          "flags": {
+            "divorce_stay": true
+          },
+          "note": "你留在城里。除夕夜你煮了速冻饺子，看了半场春晚。",
+          "after": "除夕夜，楼下有人放烟花。你把窗户关小了一点，继续看春晚。主持人倒数的时候，你给自己倒了杯酒，没喝，放在桌上。"
+        },
+        {
+          "id": "shenzhen",
+          "label": "去深圳",
+          "desire": "money",
+          "canon": false,
+          "effects": {
+            "money": 4,
+            "health": 0,
+            "love": 0,
+            "freedom": 8,
+            "parents": -4,
+            "regret": 2
+          },
+          "flags": {
+            "divorce_shenzhen": true
+          },
+          "note": "你去了深圳。新公司、新房子、新号码。",
+          "after": "新公司在南山，工位靠窗。你把离婚证放在抽屉最底层，上面压着一本员工手册。午休时你下楼抽烟，看见有人牵着孩子经过，站了很久。"
+        }
+      ],
+      "branch": true
+    }
+  ],
+  "endings": [
+    {
+      "id": "reunion",
+      "kind": "special",
+      "title": "迟到的答案",
+      "subtitle": "有些答案迟到二十年，仍然算答案",
+      "text": "你去找了阿远。你们坐在旧咖啡馆里，谁都没有先说这些年。窗外是东莞的雨，和 2007 年那场一样大。你们没有重新开始，也没有好好告别，只是把当年没说完的话，说完了。",
+      "comment": "有些答案迟到二十年，仍然算答案。",
+      "hint": "如果四十一岁那年，你去找了阿远。",
+      "when": {
+        "flags": [
+          "reunited"
+        ]
+      }
+    },
+    {
+      "id": "late-school",
+      "kind": "special",
+      "title": "四十一岁的大一",
+      "subtitle": "你没有回到十八岁，但你开始读自己想读的那一页",
+      "text": "你重新去读了一次书。同学叫你叔叔，你笑着应。第一节课你坐在最后一排，笔记本上写的不是公式，是这二十年你一直想弄明白的问题。",
+      "comment": "你没有回到十八岁，但你终于开始读自己想读的那一页。",
+      "hint": "如果四十一岁那年，你重新去读了一次书。",
+      "when": {
+        "flags": [
+          "restart"
+        ]
+      }
+    },
+    {
+      "id": "own-boat",
+      "kind": "special",
+      "title": "船下水那天",
+      "subtitle": "你造的不是船，是一个可以回去的地方",
+      "text": "你回东莞造了一条船。下水那天，爸爸在岸上站了很久，没有说一句话。你想起小时候他把船拴在门口的木桩上，现在轮到你把它放进海里。",
+      "comment": "你造的不是船，是一个可以回去的地方。",
+      "hint": "如果四十一岁那年，你回东莞造了一条船。",
+      "when": {
+        "flags": [
+          "sea_life"
+        ]
+      }
+    },
+    {
+      "id": "unknown",
+      "kind": "special",
+      "title": "无人知晓",
+      "subtitle": "有些事不需要被看见，才算数",
+      "text": "你去做了一件没有人知道的事。它没有让你出名，也没有让你赚钱。但你在每个睡不着的夜里，都能想起它，然后安静下来。",
+      "comment": "有些事不需要被看见，才算数。",
+      "hint": "如果四十一岁那年，你去做了一件没有人知道的事。",
+      "when": {
+        "flags": [
+          "vow"
+        ]
+      }
+    },
+    {
+      "id": "no-regret",
+      "kind": "special",
+      "title": "不回头",
+      "subtitle": "不回头，不是没有遗憾，是不再拿遗憾当借口",
+      "text": "你决定把这一步走完。不再回头改志愿表，不再想另一个人，也不再把“如果”挂在嘴边。四十一岁那年，你第一次觉得，脚下这条路就是你选的。",
+      "comment": "不回头，不是没有遗憾，是不再拿遗憾当借口。",
+      "hint": "如果四十一岁那年，你决定不回头。",
+      "when": {
+        "flags": [
+          "peace"
+        ]
+      }
+    },
+    {
+      "id": "parent-meeting",
+      "kind": "special",
+      "title": "家长会",
+      "subtitle": "你缺席的那些年，正在一点点补回来",
+      "text": "你开始接送孩子，去开每一次家长会。老师念到你孩子的名字时，你举起手，像举了二十年的工牌终于换成了一个父亲的手势。",
+      "comment": "你缺席的那些年，正在一点点补回来。",
+      "hint": "如果四十一岁那年，你选择陪孩子长大。",
+      "when": {
+        "flags": [
+          "family"
+        ]
+      }
+    },
+    {
+      "id": "locust-tree",
+      "kind": "special",
+      "title": "槐树",
+      "subtitle": "你没有走远，但你有了一个可以坐下来的地方",
+      "text": "你回东莞开了一间小店，门口有一棵槐树。夏天落花，冬天落叶，你每天扫两次。同学说你可惜了，你递给他一瓶汽水，说：坐。",
+      "comment": "你没有走远，但你有了一个可以坐下来的地方。",
+      "hint": "如果四十一岁那年，你回东莞开了一间小店。",
+      "when": {
+        "flags": [
+          "shop_home"
+        ]
+      }
+    },
+    {
+      "id": "southern",
+      "kind": "special",
+      "title": "南半球的春天",
+      "subtitle": "你飞了半个地球，只是为了重新学会过一天",
+      "text": "你一个人去了南半球。没有人认识你，也没有人问你以前做什么。你在海边租了一间小屋，第一次按季节而不是按 KPI 生活。",
+      "comment": "你飞了半个地球，只是为了重新学会过一天。",
+      "hint": "如果四十一岁那年，你一个人去了南半球。",
+      "when": {
+        "flags": [
+          "south"
+        ]
+      }
+    },
+    {
+      "id": "first-book",
+      "kind": "special",
+      "title": "第一本书",
+      "subtitle": "你终于把心里那件事，做成了可以摸到的东西",
+      "text": "你写完了那本书。没有畅销，也没有签售，只在书店角落摆了三本。你去看它们，像看三个不太争气但很努力的孩子。",
+      "comment": "你终于把心里那件事，做成了可以摸到的东西。",
+      "hint": "如果你把写作做了一辈子。",
+      "when": {
+        "flags": [
+          "writer_life"
+        ],
+        "max": {
+          "regret": 40
+        }
+      }
+    },
+    {
+      "id": "first-show",
+      "kind": "special",
+      "title": "第一次画展",
+      "subtitle": "你等了二十年，等一个陌生人看懂你",
+      "text": "你办了第一次画展。来的人不多，但都是真的。有人在你的画前站了很久，说：这张我想买。你忽然想起画室里那盒很贵的颜料。",
+      "comment": "你等了二十年，等一个陌生人看懂你。",
+      "hint": "如果你办了第一次画展。",
+      "when": {
+        "flags": [
+          "painter_life"
+        ],
+        "max": {
+          "regret": 40
+        }
+      }
+    },
+    {
+      "id": "empty-house",
+      "kind": "special",
+      "title": "空房子",
+      "subtitle": "你把一半的人生还给了对方，把另一半还给了自己",
+      "text": "你离了婚，搬进一间小公寓。房子很小，收拾得很干净。你第一次知道，一个人吃饭也可以不将就，一个人睡觉也可以不失眠。",
+      "comment": "你把一半的人生还给了对方，把另一半还给了自己。",
+      "hint": "如果你离了婚，一个人住。",
+      "when": {
+        "flags": [
+          "divorced",
+          "settle"
+        ],
+        "max": {
+          "love": 50
+        }
+      }
+    },
+    {
+      "id": "un-divorced",
+      "kind": "special",
+      "title": "没有离的婚",
+      "subtitle": "有些婚姻没有结束，只是安静了下来",
+      "text": "你没有离婚。你们把日子过成了另一种样子：不再吵，也不再期待。孩子长大以后，你们坐在客厅两头，各自看手机，像两个合租了很久的人。",
+      "comment": "有些婚姻没有结束，只是安静了下来。",
+      "hint": "如果你没有离婚，把日子过了下去。",
+      "when": {
+        "flags": [
+          "stayed",
+          "settle"
+        ],
+        "max": {
+          "love": 70
+        }
+      }
+    },
+    {
+      "id": "typhoon-eye",
+      "kind": "special",
+      "title": "台风眼",
+      "subtitle": "你在最危险的地方，找到了一点安静",
+      "text": "台风来的那天，你在船上。浪很大，你吐了，但你没有怕。你想起爸爸说过，台风眼是最平静的地方。你忽然明白，他说的不是海。",
+      "comment": "你在最危险的地方，找到了一点安静。",
+      "hint": "如果你留在海上。",
+      "when": {
+        "flags": [
+          "settle"
+        ],
+        "any": [
+          {
+            "flags": [
+              "fisherman"
+            ]
+          },
+          {
+            "flags": [
+              "sea_owner"
+            ]
+          }
+        ],
+        "min": {
+          "parents": 55
+        }
+      }
+    },
+    {
+      "id": "orders",
+      "kind": "special",
+      "title": "订单",
+      "subtitle": "你把一个档口，做成了几百个人的饭碗",
+      "text": "工厂的订单排到了明年。你坐在办公室里，看着几百个工人的名字，忽然想起华强北那个一米长的柜台。你没有变成另一个人，只是柜台变大了。",
+      "comment": "你把一个档口，做成了几百个人的饭碗。",
+      "hint": "如果你把档口做成了工厂。",
+      "when": {
+        "flags": [
+          "factory_owner",
+          "settle"
+        ],
+        "min": {
+          "money": 60
+        },
+        "tags": {
+          "job": "工厂"
+        }
+      }
+    },
+    {
+      "id": "track",
+      "kind": "special",
+      "title": "跑道",
+      "subtitle": "你没有跑进全国赛，但你教会了别人怎么起跑",
+      "text": "你退役后去当教练。每天六点，你站在跑道边，看一群孩子跑。你喊得很大声，像在替二十岁的自己再跑一次。",
+      "comment": "你没有跑进全国赛，但你教会了别人怎么起跑。",
+      "hint": "如果你退役后去当了教练。",
+      "when": {
+        "flags": [
+          "coach",
+          "settle"
+        ],
+        "min": {
+          "health": 60
+        },
+        "tags": {
+          "job": "教练"
+        }
+      }
+    },
+    {
+      "id": "establishment",
+      "kind": "special",
+      "title": "编制",
+      "subtitle": "你没有改变世界，但你稳住了一小块地方",
+      "text": "你留在了体制内。二十年，你换过三个办公室，写过无数份材料。四十岁那年，你终于分得清哪些事重要，哪些事只是急。",
+      "comment": "你没有改变世界，但你稳住了一小块地方。",
+      "hint": "如果你留在了体制内。",
+      "when": {
+        "flags": [
+          "civil",
+          "settle"
+        ],
+        "max": {
+          "regret": 40
+        },
+        "tags": {
+          "job": "公务员"
+        }
+      }
+    },
+    {
+      "id": "last-class",
+      "kind": "special",
+      "title": "最后一届",
+      "subtitle": "你教了很多别人的孩子，也把自己教成了一个大人",
+      "text": "你教完最后一届学生。毕业那天，有人在黑板上写：老师，谢谢你没有放弃我。你站在讲台上，忽然想起 2003 年妈妈把“师范”圈了三遍。",
+      "comment": "你教了很多别人的孩子，也把自己教成了一个大人。",
+      "hint": "如果你教完最后一届学生。",
+      "when": {
+        "flags": [
+          "school_teacher",
+          "settle"
+        ],
+        "min": {
+          "parents": 60
+        },
+        "tags": {
+          "job": "教师"
+        }
+      }
+    },
+    {
+      "id": "night-shift",
+      "kind": "special",
+      "title": "夜班",
+      "subtitle": "你没能救下所有人，但你陪很多人走完了最后一程",
+      "text": "你还在值夜班。凌晨三点的走廊很安静，你推着车一间一间查房。你见过太多人的最后一面，所以更知道怎么把一碗粥热好。",
+      "comment": "你没能救下所有人，但你陪很多人走完了最后一程。",
+      "hint": "如果你一直在值夜班。",
+      "when": {
+        "flags": [
+          "hospital",
+          "settle"
+        ],
+        "max": {
+          "health": 55
+        },
+        "tags": {
+          "job": "医生"
+        }
+      }
+    },
+    {
+      "id": "year-end",
+      "kind": "special",
+      "title": "年终",
+      "subtitle": "你数了很多别人的钱，也数清了自己的位置",
+      "text": "又到年底冲存款。你陪客户喝到凌晨，回家路上看见环卫工在扫街。你想起 2007 年第一次穿西装，那时候你以为银行是钱的尽头。",
+      "comment": "你数了很多别人的钱，也数清了自己的位置。",
+      "hint": "如果你一直在银行冲年底。",
+      "when": {
+        "flags": [
+          "bank",
+          "settle"
+        ],
+        "min": {
+          "money": 60
+        },
+        "tags": {
+          "job": "银行"
+        }
+      }
+    },
+    {
+      "id": "last-article",
+      "kind": "special",
+      "title": "最后一篇",
+      "subtitle": "你写了很多人，最后写完了自己那一篇",
+      "text": "报纸停刊那天，你写了最后一篇稿。没有头版，也没有署名。你把稿子存进硬盘，忽然想起 2007 年进报社时，传真机的声音。",
+      "comment": "你写了很多人，最后写完了自己那一篇。",
+      "hint": "如果你写完最后一篇稿。",
+      "when": {
+        "flags": [
+          "newsroom",
+          "settle"
+        ],
+        "max": {
+          "regret": 40
+        },
+        "tags": {
+          "job": "记者"
+        }
+      }
+    },
+    {
+      "id": "deploy",
+      "kind": "special",
+      "title": "上线",
+      "subtitle": "你改变过很多人的生活，只是他们不知道你的名字",
+      "text": "你最后一次上线，是在凌晨。系统跑起来，你盯着日志，像看一场只有自己知道的烟花。第二天你递了辞呈，工牌留在抽屉里。",
+      "comment": "你改变过很多人的生活，只是他们不知道你的名字。",
+      "hint": "如果你最后一次上线。",
+      "when": {
+        "flags": [
+          "coder",
+          "settle"
+        ],
+        "max": {
+          "regret": 35
+        },
+        "tags": {
+          "job": "程序员"
+        }
+      }
+    },
+    {
+      "id": "retire",
+      "kind": "special",
+      "title": "退役",
+      "subtitle": "你输给了时间，但没有输给自己",
+      "text": "你退役那天，膝盖比你先哭了。你把钉鞋收进盒子，想起省队六点的操场。你没有拿到全国冠军，但你跑完了自己的那一棒。",
+      "comment": "你输给了时间，但没有输给自己。",
+      "hint": "如果你退役那天。",
+      "when": {
+        "flags": [
+          "pro_athlete",
+          "settle"
+        ],
+        "max": {
+          "health": 60
+        }
+      }
+    },
+    {
+      "id": "unfinished",
+      "kind": "special",
+      "title": "未完成",
+      "subtitle": "你留下了一幅没画完的画，和一个没有停下的自己",
+      "text": "你还在画。画室的租金涨了三次，你搬了两次。有一幅画从 2007 年画到现在，始终没有画完。你不再着急，觉得没画完也很好。",
+      "comment": "你留下了一幅没画完的画，和一个没有停下的自己。",
+      "hint": "如果你一直没有画完那幅画。",
+      "when": {
+        "flags": [
+          "settle"
+        ],
+        "any": [
+          {
+            "flags": [
+              "studio"
+            ]
+          },
+          {
+            "flags": [
+              "painter"
+            ]
+          }
+        ],
+        "min": {
+          "regret": 30
+        },
+        "tags": {
+          "job": "画画"
+        }
+      }
+    },
+    {
+      "id": "makeup-off",
+      "kind": "special",
+      "title": "卸妆",
+      "subtitle": "你学会了对所有笑，除了镜子里的那个",
+      "text": "你还在广告公司。凌晨两点，你在洗手间卸妆，镜子里的人有点陌生。你想起 2007 年第一次走进珠江边的写字楼，以为自己会变成另一个人。",
+      "comment": "你学会了对所有笑，除了镜子里的那个。",
+      "hint": "如果你一直在广告公司卸妆。",
+      "when": {
+        "flags": [
+          "glamour",
+          "settle"
+        ],
+        "max": {
+          "love": 50
+        },
+        "tags": {
+          "job": "广告"
+        }
+      }
+    },
+    {
+      "id": "counter",
+      "kind": "special",
+      "title": "柜台",
+      "subtitle": "你没有离开柜台，柜台也没有离开你",
+      "text": "你还在华强北。柜台从一米变成三米，卖的东西从组装机变成配件。你认识每一批货，也认识每一个跑路的上家。",
+      "comment": "你没有离开柜台，柜台也没有离开你。",
+      "hint": "如果你一直守着华强北的柜台。",
+      "when": {
+        "flags": [
+          "vendor",
+          "settle"
+        ],
+        "min": {
+          "money": 50
+        },
+        "tags": {
+          "job": "小生意"
+        }
+      }
+    },
+    {
+      "id": "assembly-line",
+      "kind": "special",
+      "title": "流水线",
+      "subtitle": "你把自己站成了一道工序，也站成了一个家",
+      "text": "你还在东莞。流水线的灯比太阳准时，你从普工做到线长，又做回普工。你供完弟弟上大学，自己只去过一次广州。",
+      "comment": "你把自己站成了一道工序，也站成了一个家。",
+      "hint": "如果你一直在东莞的流水线。",
+      "when": {
+        "flags": [
+          "factory",
+          "settle"
+        ],
+        "max": {
+          "health": 55
+        },
+        "tags": {
+          "job": "工人"
+        }
+      }
+    },
+    {
+      "id": "no-insurance",
+      "kind": "special",
+      "title": "社保",
+      "subtitle": "你把自己活成了一家公司，也学会了自己给自己兜底",
+      "text": "你一直自由职业。没有社保，没有公积金，也没有人给你发工牌。你接活、交稿、被拖款，也去过很多地方。四十岁那年，你第一次给自己买了商业保险。",
+      "comment": "你把自己活成了一家公司，也学会了自己给自己兜底。",
+      "hint": "如果你一直自由职业，没有社保。",
+      "when": {
+        "flags": [
+          "freelance",
+          "settle"
+        ],
+        "max": {
+          "regret": 55
+        },
+        "tags": {
+          "job": "自由职业"
+        }
+      }
+    },
+    {
+      "id": "thesis",
+      "kind": "special",
+      "title": "论文",
+      "subtitle": "你多读了三年书，也多用三年才明白，问题不会读完",
+      "text": "你读完研，留在了学校。论文、课题、评职称，一圈一圈。你偶尔想起 2007 年考研那个冬天，以为读完书就能回答所有问题。",
+      "comment": "你多读了三年书，也多用三年才明白，问题不会读完。",
+      "hint": "如果你读完研，留在学校。",
+      "when": {
+        "flags": [
+          "grad",
+          "settle"
+        ],
+        "max": {
+          "regret": 40
+        }
+      }
+    },
+    {
+      "id": "time-difference",
+      "kind": "special",
+      "title": "时差",
+      "subtitle": "你们没有输给谁，只是输给了时间",
+      "text": "你和阿远异地了很多年。你们隔着时差打电话，从 QQ 到微信，从语音到视频。最后你们没有结婚，也没有分手，只是慢慢不再打了。",
+      "comment": "你们没有输给谁，只是输给了时间。",
+      "hint": "如果你和阿远异地了很多年。",
+      "when": {
+        "flags": [
+          "ld",
+          "settle"
+        ],
+        "min": {
+          "love": 55
+        }
+      }
+    },
+    {
+      "id": "suitable",
+      "kind": "special",
+      "title": "合适",
+      "subtitle": "你选了一个合适的人，也选了一种合适的生活",
+      "text": "你和一个合适的人结了婚。不吵，不闹，也没有什么话说。孩子出生后，你们更像两个合伙人。你偶尔想起阿远，但只是想起。",
+      "comment": "你选了一个合适的人，也选了一种合适的生活。",
+      "hint": "如果你和一个合适的人结了婚。",
+      "when": {
+        "flags": [
+          "match",
+          "settle"
+        ],
+        "max": {
+          "love": 55
+        }
+      }
+    },
+    {
+      "id": "rough-poor",
+      "kind": "special",
+      "title": "一直没攒下钱",
+      "subtitle": "银行卡里只有三位数，但你还能请自己吃一碗加蛋的粉",
+      "text": "你一直没攒下钱。工资涨过几次，房租涨得更快。四十岁，你的银行卡里只有三位数，但你还能请自己吃一碗加蛋的粉。",
+      "comment": "你没有存下钱，但你存下了很多个饿不死的晚上。",
+      "hint": "如果你一直没攒下钱。",
+      "when": {
+        "max": {
+          "money": 30,
+          "regret": 55
+        }
+      }
+    },
+    {
+      "id": "rough-jobs",
+      "kind": "special",
+      "title": "换了很多工作",
+      "subtitle": "你没有履历，只有一柜子工牌",
+      "text": "你换过很多工作：工厂、柜台、外卖、装修。每份都干不长，每份都认识了几个好人。你没有履历，只有一柜子工牌。",
+      "comment": "你没有爬上去，但你换了很多种活法。",
+      "hint": "如果你换了很多份工作。",
+      "when": {
+        "any": [
+          {
+            "flags": [
+              "freelance"
+            ]
+          },
+          {
+            "flags": [
+              "vendor"
+            ]
+          },
+          {
+            "flags": [
+              "factory"
+            ]
+          }
+        ],
+        "max": {
+          "money": 45
+        }
+      }
+    },
+    {
+      "id": "rough-marriage",
+      "kind": "special",
+      "title": "婚姻没散，也没好",
+      "subtitle": "爱这个词，你们很久没提了",
+      "text": "你的婚姻没散，也没好。你们一起还贷、养孩子、应付老人，像两个配合了很久的同事。爱这个词，你们很久没提了。",
+      "comment": "你们没有分开，只是把爱过成了制度。",
+      "hint": "如果你结了婚，但爱一直没有回来。",
+      "when": {
+        "flags": [
+          "married"
+        ],
+        "max": {
+          "love": 40
+        }
+      }
+    },
+    {
+      "id": "rough-child",
+      "kind": "special",
+      "title": "孩子没考上",
+      "subtitle": "你后来对孩子说：没事，路还长",
+      "text": "孩子没考上。你坐在阳台上抽了半包烟，想起自己十八岁那张志愿表。你后来对孩子说：没事，路还长。",
+      "comment": "你没能替孩子赢，但你也没让他觉得自己输了。",
+      "hint": "如果孩子没考上。",
+      "when": {
+        "flags": [
+          "child"
+        ],
+        "min": {
+          "regret": 45
+        }
+      }
+    },
+    {
+      "id": "rough-parents",
+      "kind": "special",
+      "title": "父母病了",
+      "subtitle": "你在医院走廊里借钱，第一次觉得四十岁这么窄",
+      "text": "父母病的时候，你才发现自己没攒下什么。你在医院走廊里打电话借钱，第一次觉得四十岁这么窄。",
+      "comment": "你没能给他们最好的，但你一直在。",
+      "hint": "如果父母病了，而你手里没什么钱。",
+      "when": {
+        "max": {
+          "parents": 40,
+          "money": 45
+        }
+      }
+    },
+    {
+      "id": "rough-laidoff",
+      "kind": "special",
+      "title": "四十岁被裁",
+      "subtitle": "你抱着纸箱走出写字楼，发现外面的太阳和二十年前一样",
+      "text": "四十岁那年，你被裁了。HR 说得很客气，你抱着纸箱走出写字楼，发现外面的太阳和二十年前一样。",
+      "comment": "你没有输给谁，只是被时代顺手翻了过去。",
+      "hint": "如果你四十岁被裁。",
+      "when": {
+        "flags": [
+          "coder"
+        ],
+        "max": {
+          "money": 45
+        }
+      }
+    },
+    {
+      "id": "rough-home",
+      "kind": "special",
+      "title": "回了老家，又出来",
+      "subtitle": "你像一件被退回来的快递，在两座城之间来回",
+      "text": "你回了老家，又出来了。老家容不下你的野心，城市容不下你的年纪。你在两座城之间来回，像一件被退回来的快递。",
+      "comment": "你没有根，但你一直没停下。",
+      "hint": "如果你回了老家，又出来。",
+      "when": {
+        "flags": [
+          "came_home"
+        ],
+        "max": {
+          "money": 40
+        }
+      }
+    },
+    {
+      "id": "rough-alone",
+      "kind": "special",
+      "title": "朋友散了",
+      "subtitle": "你的手机很安静，安静到你会主动给 10086 打电话",
+      "text": "你一个人。朋友结婚、生子、搬家，慢慢就不联系了。你的手机很安静，安静到你会主动给 10086 打电话。",
+      "comment": "你没有失去谁，只是大家都很忙。",
+      "hint": "如果你一个人，朋友也慢慢散了。",
+      "when": {
+        "flags": [
+          "single"
+        ],
+        "max": {
+          "love": 30
+        }
+      }
+    },
+    {
+      "id": "rough-body",
+      "kind": "special",
+      "title": "身体垮了",
+      "subtitle": "你第一次认真算：这些年到底换来了什么",
+      "text": "身体先垮了。你躺在病床上，想起那些通宵、外卖和没休的年假。你第一次认真算：这些年到底换来了什么。",
+      "comment": "你拿命换来的东西，最后没能换回命。",
+      "hint": "如果身体先垮了。",
+      "when": {
+        "max": {
+          "health": 30
+        }
+      }
+    },
+    {
+      "id": "rough",
+      "kind": "special",
+      "title": "潦草地活着",
+      "subtitle": "没发财，没出名，但熬过了很多个以为熬不过去的晚上",
+      "text": "你的一生没什么好说的：没发财，没出名，没做成一件大事。但你也熬过了很多个以为熬不过去的晚上。你把它叫作：潦草，但活着。",
+      "comment": "潦草不是失败，是大多数人真实的样子。",
+      "hint": "如果这一生没有哪一项特别高。",
+      "when": {
+        "max": {
+          "money": 50,
+          "health": 50,
+          "love": 50,
+          "freedom": 60,
+          "parents": 50
+        },
+        "min": {
+          "regret": 20
+        }
+      }
+    },
+    {
+      "id": "money-health",
+      "theme": "money",
+      "cost": "health",
+      "title": "金手铐",
+      "subtitle": "你赚到了钱，也把身体押了进去",
+      "text": "你确实赚到了。广州的房子、车、账户上的数字，都是真的。可四十一岁那年，你在体检中心拿到一张写满箭头的报告，医生问你：这些年，有没有哪一天是十一点前睡的？你想了很久，想不起来。你把身体换成了钱，现在又想用钱把身体换回来。",
+      "comment": "钱能买到最好的病房，买不到没病的那几年。",
+      "hint": "钱最高，健康掉到了警戒线以下。",
+      "kind": "matrix"
+    },
+    {
+      "id": "money-love",
+      "theme": "money",
+      "cost": "love",
+      "title": "顶层公寓",
+      "subtitle": "你住得很高，高到没人愿意爬上来",
+      "text": "你在广州住进了很高的楼层，落地窗能看见珠江。台风天，玻璃嗡嗡地响。你请过很多人来家里吃饭，散场后只剩保洁阿姨和你。你不缺人喜欢，缺的是一个知道你几点回家的人。",
+      "comment": "你住得很高，高到没有人愿意爬上来。",
+      "hint": "钱最高，爱一直没跟上。",
+      "kind": "matrix"
+    },
+    {
+      "id": "money-freedom",
+      "theme": "money",
+      "cost": "freedom",
+      "title": "停不下来",
+      "subtitle": "你买得起任何一班机票，却请不出一个星期的假",
+      "text": "你的日程排到了明年。你买得起任何一班机票，却请不出一个星期的假。四十一岁生日，你在会议室切蛋糕，窗外是广州塔的灯。你总说等这个项目结束，可项目一个接一个。",
+      "comment": "你买下了时间，又把它全部卖了出去。",
+      "hint": "钱最高，自由被压到了很低。",
+      "kind": "matrix"
+    },
+    {
+      "id": "money-parents",
+      "theme": "money",
+      "cost": "parents",
+      "title": "汇款单",
+      "subtitle": "你寄回去很多钱，寄不回去一个周末",
+      "text": "你每个月都给东莞的家里打钱，数目一年比一年大。妈妈学会了在电话里说“没事，你忙”。爸爸住院那次，你是最后一个知道的。你赶回去时，台风刚过，他已经能下床了。你给他们换了大房子，但那个房子里，一直只有他们两个人。",
+      "comment": "你寄回去很多钱，寄不回去一个周末。",
+      "hint": "钱最高，父母那边一直空着。",
+      "kind": "matrix"
+    },
+    {
+      "id": "money-regret",
+      "theme": "money",
+      "cost": "regret",
+      "title": "敲钟那天",
+      "subtitle": "你敲响了钟，钟声里没有你想见的人",
+      "text": "公司上市那天，你站在台上，听见钟声。你想起 2003 年东莞一中的操场，想起一些被你留在半路的人。散场后大家去喝酒，你一个人回到酒店，把微信通讯录从头翻到尾，不知道能打给谁。",
+      "comment": "你敲响了钟，钟声里没有你想见的人。",
+      "hint": "钱最高，遗憾也高。",
+      "kind": "matrix"
+    },
+    {
+      "id": "money-none",
+      "theme": "money",
+      "cost": "none",
+      "title": "财务自由",
+      "subtitle": "钱是工具，你终于把它当成了工具",
+      "text": "你赚到了足够的钱，也没有把自己赔进去。四十一岁那年你辞了职，回东莞住了一个月，每天陪爸爸去码头。你依然精打细算，但不再为钱做不想做的事。你终于在每一次能停下来的时候，都真的停了一下。",
+      "comment": "钱是工具，你终于把它当成了工具。",
+      "hint": "钱最高，其他都没有掉队。",
+      "kind": "matrix"
+    },
+    {
+      "id": "freedom-money",
+      "theme": "freedom",
+      "cost": "money",
+      "title": "穷游",
+      "subtitle": "自由很贵，你一直用钱在付",
+      "text": "你走了很多地方，也穷了很多年。你住过青旅、沙发和车站，吃过最便宜的面包。四十一岁，你回到东莞，妈妈问你：这些年存下什么了？你想了想，说：存下了一些别人拿不走的东西。",
+      "comment": "自由很贵，你一直用钱在付。",
+      "hint": "自由最高，钱一直很薄。",
+      "kind": "matrix"
+    },
+    {
+      "id": "freedom-health",
+      "theme": "freedom",
+      "cost": "health",
+      "title": "在路上病了",
+      "subtitle": "你走得很远，远到生病时只能自己签字",
+      "text": "你在路上病倒过一次，是在一个没有名字的小镇。你躺在诊所里，第一次想：如果就这样死了，谁会来找我。你后来还是继续走，只是开始买保险、按时吃饭。自由没有让你变强，只让你学会了带着害怕上路。",
+      "comment": "你走得很远，远到生病时只能自己签字。",
+      "hint": "自由最高，身体先撑不住了。",
+      "kind": "matrix"
+    },
+    {
+      "id": "freedom-love",
+      "theme": "freedom",
+      "cost": "love",
+      "title": "没有地址的人",
+      "subtitle": "你属于所有地方，所以哪里都不属于你",
+      "text": "你没有固定的地址，也没有固定的人。你爱过几个人，都是在路上。四十一岁，你在南半球醒来，手机里没有未读消息。你打开窗，风里有海的味道，你忽然想起沙田的咸水歌，很想有个人问你一句：今天吃什么。",
+      "comment": "你属于所有地方，所以哪里都不属于你。",
+      "hint": "自由最高，爱一直很轻。",
+      "kind": "matrix"
+    },
+    {
+      "id": "freedom-parents",
+      "theme": "freedom",
+      "cost": "parents",
+      "title": "远方",
+      "subtitle": "你走了很远，远到他们的想念要倒时差",
+      "text": "你去了很远的地方。妈妈的视频电话总是在你这边深夜响起，你接起来，她先说“没事”。爸爸学会了自己去医院。你寄回去照片，他们放大看，说背景好看。你走的时候他们没拦，你也知道他们没拦，不等于不希望你留下。",
+      "comment": "你走了很远，远到他们的想念要倒时差。",
+      "hint": "自由最高，父母那边越来越远。",
+      "kind": "matrix"
+    },
+    {
+      "id": "freedom-regret",
+      "theme": "freedom",
+      "cost": "regret",
+      "title": "一直在出发",
+      "subtitle": "你把“如果”活成了日常",
+      "text": "你一直在出发，也一直在告别。你换过城市、工作、伴侣，每次都以为是新的开始。四十一岁，你在机场看见一对老夫妻分吃一个面包，忽然坐下来哭了。你想起 2003 年那张志愿表，有些东西，是你自己一次次放下的。",
+      "comment": "你把“如果”活成了日常。",
+      "hint": "自由最高，遗憾也没有低。",
+      "kind": "matrix"
+    },
+    {
+      "id": "freedom-none",
+      "theme": "freedom",
+      "cost": "none",
+      "title": "自己的时区",
+      "subtitle": "自由不是去了哪里，是不再赶",
+      "text": "你按自己的时区生活。你工作过，也停过；爱过，也一个人过。你没有很多钱，但你不欠谁。四十一岁，你在虎门的海边散步，忽然发现心里没有要赶的路。你想起十八岁那年，谁都说你会后悔，可你到现在也没后悔。",
+      "comment": "自由不是去了哪里，是不再赶。",
+      "hint": "自由最高，别的都还过得去。",
+      "kind": "matrix"
+    },
+    {
+      "id": "love-money",
+      "theme": "love",
+      "cost": "money",
+      "title": "两个人的账单",
+      "subtitle": "爱没有让你富有，只让你不孤单",
+      "text": "你和对方一直在一起。你们换过几次出租屋，算过很多次账，吵过最凶的一次是因为一笔不该花的钱。四十一岁，你们还是没有大房子，但冰箱上贴着两个人的便签。你偶尔会想，如果当年选了另一条路，会不会轻松一点；然后你听见对方在厨房喊你吃饭。",
+      "comment": "爱没有让你富有，只让你不孤单。",
+      "hint": "爱最高，钱一直紧。",
+      "kind": "matrix"
+    },
+    {
+      "id": "love-health",
+      "theme": "love",
+      "cost": "health",
+      "title": "病房里的两个人",
+      "subtitle": "病床前的那把椅子，比很多誓言都重",
+      "text": "你生病那年，他请了长假。你躺在床上，看对方笨手笨脚地削苹果，忽然觉得这一生值了。你们没有去过很多地方，也没有做成很大的事。但你在最难的时候，床边有一个人，知道你不吃香菜。",
+      "comment": "病床前的那把椅子，比很多誓言都重。",
+      "hint": "爱最高，身体先垮了。",
+      "kind": "matrix"
+    },
+    {
+      "id": "love-freedom",
+      "theme": "love",
+      "cost": "freedom",
+      "title": "为了你留下",
+      "subtitle": "你留下了，留下也是一种走",
+      "text": "你为了一个人留在广州。你放弃了那个一直想去的远方，也放弃了几次更好的机会。你没有说过后悔，但有些夜里你会醒。对方知道，所以从不问你后不后悔。你们把日子过得很稳，稳到有时候分不清是爱，还是习惯。",
+      "comment": "你留下了，留下也是一种走。",
+      "hint": "爱最高，自由被放在了一边。",
+      "kind": "matrix"
+    },
+    {
+      "id": "love-parents",
+      "theme": "love",
+      "cost": "parents",
+      "title": "两个人的家",
+      "subtitle": "你建了一个家，也弄丢了一部分旧家",
+      "text": "你们成了家，也慢慢和自己的父母远了。过年回谁家，永远是道难题。你护着对方，对方护着你，两个人一起把两边的期待挡在门外。四十一岁，你们终于有了自己的规矩，只是妈妈的电话越来越客气。",
+      "comment": "你建了一个家，也弄丢了一部分旧家。",
+      "hint": "爱最高，父母那边一直欠着。",
+      "kind": "matrix"
+    },
+    {
+      "id": "love-regret",
+      "theme": "love",
+      "cost": "regret",
+      "title": "如果那天没说",
+      "subtitle": "你们没有分开，只是有一部分留在了那天",
+      "text": "你们还在一起，可有些话一直没有说开。那次争吵之后，你们都学会了绕开。四十一岁，你看见对方在阳台抽烟，广州的雨下个不停，你忽然想：如果那天我追出去，会不会不一样。你没有问，他也没有提。",
+      "comment": "你们没有分开，只是有一部分留在了那天。",
+      "hint": "爱最高，遗憾也一直没散。",
+      "kind": "matrix"
+    },
+    {
+      "id": "love-none",
+      "theme": "love",
+      "cost": "none",
+      "title": "被爱的人",
+      "subtitle": "被爱是一种成就，只是它不发年终奖",
+      "text": "你没有被很多人爱过，但被一个人爱了很久。你们一起还贷、带孩子、照顾老人，也一起在 2020 年抢过菜。四十一岁，你发现自己的手机里全是家里的琐事，却一条也舍不得删。你这一生没有惊天动地，但你没有一个人扛过任何一件事。",
+      "comment": "被爱是一种成就，只是它不发年终奖。",
+      "hint": "爱最高，其他都没有掉队。",
+      "kind": "matrix"
+    },
+    {
+      "id": "home-money",
+      "theme": "home",
+      "cost": "money",
+      "title": "小城的日子",
+      "subtitle": "你留在了小城，小城也留住了你",
+      "text": "你回了东莞，或者一直没有走。你的收入不高，同学会上你不太说话。可你每天能回家吃饭，妈妈做的烧鹅濑粉永远是热的。你偶尔会想，如果当年去了广州，现在会怎样。然后你低头，把碗里的饭吃完。",
+      "comment": "你留在了小城，小城也留住了你。",
+      "hint": "父母最高，钱一直不多。",
+      "kind": "matrix"
+    },
+    {
+      "id": "home-health",
+      "theme": "home",
+      "cost": "health",
+      "title": "陪床",
+      "subtitle": "你陪他们变老，也陪自己变旧",
+      "text": "你把父母接到了身边，或者把自己搬回了他们隔壁。他们的身体一年不如一年，你成了东莞医院里最熟的那个人。四十一岁，你在陪护床上醒来，听见爸爸在走廊里慢慢走。所谓孝顺，就是把自己的时间一点点交出去。",
+      "comment": "你陪他们变老，也陪自己变旧。",
+      "hint": "父母最高，你的身体也透支了。",
+      "kind": "matrix"
+    },
+    {
+      "id": "home-love",
+      "theme": "home",
+      "cost": "love",
+      "title": "父母的婚姻",
+      "subtitle": "你陪了他们一生，只是没有陪自己成个家",
+      "text": "你留在了父母身边，却一直没有成家。妈妈从催到不催，只用了几年。你看着她欲言又止，知道她怕你一个人。四十一岁，你一个人住在离他们两条街的地方，晚饭常常回去吃。你们谁都没有说破，这样也很好。",
+      "comment": "你陪了他们一生，只是没有陪自己成个家。",
+      "hint": "父母最高，爱一直空着。",
+      "kind": "matrix"
+    },
+    {
+      "id": "home-freedom",
+      "theme": "home",
+      "cost": "freedom",
+      "title": "没走成",
+      "subtitle": "你把自己留给了家，家把你留成了原地",
+      "text": "你没有走。那张志愿表、那张车票、那个一直想去的城市，都被你收进了抽屉。你不后悔，只是偶尔路过东莞站会停一下。四十一岁，你在街上遇见老同学，他说你一点没变。你笑了笑，心里想：是啊，我一点没走。",
+      "comment": "你把自己留给了家，家把你留成了原地。",
+      "hint": "父母最高，自由被收了起来。",
+      "kind": "matrix"
+    },
+    {
+      "id": "home-regret",
+      "theme": "home",
+      "cost": "regret",
+      "title": "老屋",
+      "subtitle": "你守住了家，却没守住自己的那一部分",
+      "text": "你留在了东莞，守着一间老屋。台风来过很多次，父母走后，房子空了一半。你收拾他们的东西，翻出一张你十八岁的志愿表，上面有他们用铅笔写的“离家近”。你坐了很久，忽然不知道自己这些年，是在陪他们，还是在陪一个不敢走的自己。",
+      "comment": "你守住了家，却没守住自己的那一部分。",
+      "hint": "父母最高，遗憾也很重。",
+      "kind": "matrix"
+    },
+    {
+      "id": "home-none",
+      "theme": "home",
+      "cost": "none",
+      "title": "回家的答案",
+      "subtitle": "你没有走远，但你让一些人不用走远",
+      "text": "你回了东莞，或者把父母接到了身边。你的同学说你可惜了，你只是笑笑。妈妈去医院有人陪，爸爸下棋有人让。你偶尔会想起广州，但更多时候，你在想晚饭吃什么。四十一岁，你终于承认：你没有走远，但你让一些人不用走远。",
+      "comment": "你没有走远，但你让一些人不用走远。",
+      "hint": "父母最高，其他都还过得去。",
+      "kind": "matrix"
+    },
+    {
+      "id": "self-money",
+      "theme": "self",
+      "cost": "money",
+      "title": "穷得理直气壮",
+      "subtitle": "你没赚到钱，但你赚回了自己",
+      "text": "你辞了职，去做一件自己相信的事。你穷了很多年，朋友劝你回广州上班。四十一岁，你的作品没有大红，但你每天醒来知道要做什么。你在菜市场为了两块钱讲价，回家路上却觉得自己很富有。你活成了一句不太好听、但你自己认的话：我乐意。",
+      "comment": "你没赚到钱，但你赚回了自己。",
+      "hint": "自己最高，钱一直很紧。",
+      "kind": "matrix"
+    },
+    {
+      "id": "self-health",
+      "theme": "self",
+      "cost": "health",
+      "title": "把自己熬干",
+      "subtitle": "你把命给了那件事，那件事还没给你回信",
+      "text": "你终于做了自己想做的事，也把自己熬得很干。你白天上班，晚上写作、画画、做产品，睡眠一点点变少。四十一岁，AI 已经能写完一半的稿子，你还在改另一半。你在书桌前晕倒过一次，醒来第一反应是：还好没摔坏电脑。",
+      "comment": "你把命给了那件事，那件事还没给你回信。",
+      "hint": "自己最高，身体先亮了红灯。",
+      "kind": "matrix"
+    },
+    {
+      "id": "self-love",
+      "theme": "self",
+      "cost": "love",
+      "title": "一个人的房间",
+      "subtitle": "你把生活过成了自己的，也把门关上了",
+      "text": "你搬进了一间只属于自己的房子。你把它布置成喜欢的样子，养了植物，买了很好的椅子。你谈过恋爱，也分开过，后来不再勉强。四十一岁，你一个人吃饭、看电影、回东莞过年，不觉得缺什么。只是偶尔在深夜，你会希望有人看见你房间里的那盏灯。",
+      "comment": "你把生活过成了自己的，也把门关上了。",
+      "hint": "自己最高，爱一直没有落地。",
+      "kind": "matrix"
+    },
+    {
+      "id": "self-freedom",
+      "theme": "self",
+      "cost": "freedom",
+      "title": "辞职信",
+      "subtitle": "你没有赢，但你不再被安排",
+      "text": "你写过很多封辞职信，最后一封真的交了。你换过行业，学过新手艺，也被人说过不靠谱。四十一岁，你的收入不稳定，但你的时间是你的。你不再向谁解释，也不再需要谁批准。你终于活成了一个不太成功、但很难被安排的人。",
+      "comment": "你没有赢，但你不再被安排。",
+      "hint": "自己最高，自由不算高。",
+      "kind": "matrix"
+    },
+    {
+      "id": "self-parents",
+      "theme": "self",
+      "cost": "parents",
+      "title": "不孝",
+      "subtitle": "你活成了自己，也欠下了一些人",
+      "text": "你走了自己想走的路，也付出了代价。父母的电话你总是匆匆挂断，过年你总有理由不回东莞。四十一岁，妈妈住院，你赶回去，她第一句是“你忙你的”。你在走廊里站了很久，忽然发现自己最怕的不是被骂不孝，是她已经不指望你了。",
+      "comment": "你活成了自己，也欠下了一些人。",
+      "hint": "自己最高，父母那边已经凉了。",
+      "kind": "matrix"
+    },
+    {
+      "id": "self-none",
+      "theme": "self",
+      "cost": "none",
+      "title": "自己的答案",
+      "subtitle": "这就是我的人生，不是别人的",
+      "text": "你没有成为最有钱的人，也没有成为最自由的人。但你做的每个选择，都能说出理由；你失去的每样东西，你都认。四十一岁那年，你站在虎门的海边，终于敢说：这就是我的人生，不是别人的。你不再需要另一个世界。",
+      "comment": "遗憾很低，低到可以和自己坐下来喝一杯。",
+      "hint": "自己最高，其他都还算完整。",
+      "kind": "matrix"
+    }
+  ],
+  "memory": {
+    "birth": "1985 · 广东东莞",
+    "lines": [
+      "你出生在虎门新湾渔港附近的一间平房。台风来的夜里，爸爸把船拴在门口的木桩上。",
+      "录像厅里放港片，街上放四大天王。你第一台小霸王，是爸爸从广州带回来的。",
+      "1997 年香港回归，1999 年澳门回归，2003 年你十八岁。"
+    ]
+  },
+  "pages": [
+    {
+      "year": 2003
+    },
+    {
+      "year": 2007
+    },
+    {
+      "year": 2008
+    },
+    {
+      "year": 2010
+    },
+    {
+      "year": 2015
+    },
+    {
+      "year": 2016
+    },
+    {
+      "year": 2020
+    },
+    {
+      "year": 2021
+    },
+    {
+      "year": 2026
+    }
+  ]
+}
