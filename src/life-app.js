@@ -60,6 +60,15 @@ let persona = 'money'
 let decisionNote = ''
 let lastLine = ''
 let activeOverlayClose = null
+let activeSheet = null
+let sheetKeyHandler = null
+
+function clearSheetKey() {
+  if (sheetKeyHandler) {
+    document.removeEventListener('keydown', sheetKeyHandler)
+    sheetKeyHandler = null
+  }
+}
 
 /* ------------------------------------------------------------------ */
 /* 工具                                                                */
@@ -154,16 +163,87 @@ function top() {
 /* 卡面零件                                                            */
 /* ------------------------------------------------------------------ */
 
-function shell(inner, extra = '', dock = '') {
+function shell(inner, extra = '') {
   return `
     <main class="table">
-      <div class="card-stage">
-        <section class="card ${extra}">${inner}</section>
-        ${dock ? `<div class="choice-dock">${dock}</div>` : ''}
-      </div>
-      ${tools()}
-      <p class="note">方卡 · 1985—2026 · 七十种答案 · 离线</p>
+      <section class="card ${extra}">${inner}</section>
     </main>`
+}
+
+function hasDangerStat(stats) {
+  if (!stats) return false
+  return (stats.regret ?? 0) >= 55 || (stats.health ?? 100) <= 40
+}
+
+function topbar(actHtml, stats = null) {
+  const danger = hasDangerStat(stats)
+  return `
+    <div class="card-topbar">
+      <div class="topbar-left">
+        <button class="top-back" data-copybook aria-label="返回副本库" title="副本库">‹</button>
+        <p class="act">${actHtml}</p>
+      </div>
+      <div class="topbar-tools">
+        ${auto ? '<button class="top-pill active-tool" data-auto>停推演</button>' : ''}
+        <button class="top-pill ${danger ? 'has-warn' : ''}" data-sheet="status" aria-expanded="${activeSheet === 'status' ? 'true' : 'false'}">状态</button>
+        <button class="top-pill top-more" data-sheet="menu" aria-label="更多操作" aria-expanded="${activeSheet === 'menu' ? 'true' : 'false'}">⋯</button>
+      </div>
+    </div>`
+}
+
+function renderSheet(stats, currentChapter, sceneTitle = '', optionsHtml = '', optionCount = 0) {
+  if (!activeSheet) return ''
+  if (activeSheet === 'choices' && optionCount > 0) {
+    return `
+      <div class="card-sheet choice-drawer" role="dialog" aria-modal="true" aria-label="选择列表">
+        <div class="sheet-head">
+          <p class="sheet-title">${esc(sceneTitle)} · ${optionCount} 选 1</p>
+          <button class="sheet-close" data-close-sheet>收起</button>
+        </div>
+        <div class="choice-drawer-grid">${optionsHtml}</div>
+      </div>`
+  }
+  if (activeSheet === 'status' && stats) {
+    return `
+      <div class="card-sheet status-sheet" role="dialog" aria-modal="true" aria-label="当前状态">
+        <div class="sheet-head">
+          <p class="sheet-title">人生状态 · ${state?.age ?? ''}岁</p>
+          <button class="sheet-close" data-close-sheet>返回</button>
+        </div>
+        <div class="sheet-body">
+          ${statsBar(stats)}
+          <div class="sheet-section">
+            <p class="sheet-label">时间线</p>
+            ${journey(currentChapter)}
+          </div>
+          ${trace()}
+        </div>
+      </div>`
+  }
+  if (activeSheet === 'menu') {
+    const personas = personaList()
+    const seen = seenSet()
+    return `
+      <div class="card-sheet menu-sheet" role="dialog" aria-modal="true" aria-label="卡片菜单">
+        <div class="sheet-head">
+          <p class="sheet-title">功能菜单</p>
+          <button class="sheet-close" data-close-sheet>返回</button>
+        </div>
+        <div class="sheet-body menu-list">
+          ${mode === 'play' ? `
+            <div class="menu-row">
+              <button class="menu-btn ${auto ? 'active-tool' : ''}" data-auto>${auto ? '停止本机推演' : '开启本机推演'}</button>
+              <select class="menu-select" data-persona aria-label="决策倾向">
+                ${personas.map((item) => `<option value="${item.id}" ${item.id === persona ? 'selected' : ''}>${item.label}</option>`).join('')}
+              </select>
+            </div>` : ''}
+          <button class="menu-btn" data-gallery>结局图鉴（${seen.size}/${lifeData.endings.length}）</button>
+          <button class="menu-btn" data-copybook>返回副本库</button>
+          <button class="menu-btn danger-btn" data-restart>重新开始这一生</button>
+        </div>
+      </div>`
+  }
+  return ''
 }
 
 function seal() {
@@ -228,23 +308,6 @@ function trace() {
   ).join(' → ')}</p>`
 }
 
-function tools() {
-  if (mode === 'start') return ''
-  const personas = personaList()
-  return `
-    <div class="tools">
-      ${mode === 'play' ? `<button data-auto>${auto ? '停止推演' : '本机决策'}</button>` : ''}
-      ${mode === 'play' ? `<label class="persona">倾向
-        <select data-persona>
-          ${personas.map((item) => `<option value="${item.id}" ${item.id === persona ? 'selected' : ''}>${item.label}</option>`).join('')}
-        </select>
-      </label>` : ''}
-      <button data-gallery>图鉴</button>
-      <button data-copybook>副本库</button>
-      <button data-restart>重开</button>
-    </div>`
-}
-
 /* ------------------------------------------------------------------ */
 /* 开场（卡背）                                                        */
 /* ------------------------------------------------------------------ */
@@ -252,33 +315,38 @@ function tools() {
 function renderStart() {
   mode = 'start'
   auto = false
+  activeSheet = null
   clearAuto()
+  clearSheetKey()
   closeActiveOverlay()
   const saved = loadRun()
   const seen = seenSet()
   const premise = loadPremise()
   app.innerHTML = shell(`
     <div class="back-inner">
-      <div class="back-seal" aria-hidden="true">生</div>
-      <p class="back-kicker">1985 · 广东东莞 · 2026</p>
-      <h1 class="back-title">如果</h1>
-      <p class="back-sub">人生之书<br>六次选择 · 三次拷问 · 七十种答案</p>
-      <p class="back-memory">台风、录像厅、龙舟鼓。<br>1997 香港回归，2003 年你十八岁。</p>
+      <div class="back-hero">
+        <div class="back-seal" aria-hidden="true">生</div>
+        <p class="back-kicker">1985 · 广东东莞 · 2026</p>
+        <h1 class="back-title">如果</h1>
+        <p class="back-sub">六次选择 · 三次拷问 · 七十种答案</p>
+        <p class="back-memory">台风、录像厅、龙舟鼓。2003 年你十八岁。</p>
+      </div>
       <label class="premise-field">
         <span>如果当年……</span>
         <input data-premise maxlength="30" placeholder="可留空，写一句你的如果" value="${esc(premise)}">
       </label>
-      <p class="back-foot">离线 · 无网络请求</p>
-    </div>`, 'back', `
-    <div class="back-actions dock-back-actions">
-      <button class="gold" data-start>${saved ? '翻开新的一生' : '翻开第一页'}</button>
-      ${saved ? '<button class="ghost-light" data-resume>继续上局</button>' : ''}
-      <div class="dock-links">
-        <button class="link-light" data-gallery>结局图鉴 ${seen.size} / ${lifeData.endings.length}</button>
-        <button class="link-light" data-copybook>人生副本 · ${instancesData.instances.length + 2} 个</button>
-        <button class="link-light" data-random-sim>模拟体验一段人生</button>
+      <div class="back-actions">
+        <div class="back-cta-row">
+          <button class="gold" data-start>${saved ? '翻开新的一生' : '翻开第一页'}</button>
+          ${saved ? '<button class="ghost-light" data-resume>继续上局</button>' : ''}
+        </div>
+        <div class="dock-links">
+          <button class="link-light" data-gallery>图鉴 ${seen.size}/${lifeData.endings.length}</button>
+          <button class="link-light" data-copybook>副本库 · ${instancesData.instances.length + 2}个</button>
+          <button class="link-light" data-random-sim>随机模拟</button>
+        </div>
       </div>
-    </div>`)
+    </div>`, 'back')
   bind()
 }
 
@@ -327,13 +395,16 @@ function showLocked(options) {
         </div>
         <button class="close" data-close aria-label="关闭">×</button>
       </div>
-      ${locked.map((option) => `
-        <div class="locked-card">
-          <p class="locked-label">${esc(option.label)}</p>
-          <p class="locked-reason">${esc(option.lockReason)}</p>
-        </div>`).join('')}
+      <div class="modal-body">
+        ${locked.map((option) => `
+          <div class="locked-card">
+            <p class="locked-label">${esc(option.label)}</p>
+            <p class="locked-reason">${esc(option.lockReason)}</p>
+          </div>`).join('')}
+      </div>
     </div>`
-  document.body.append(overlay)
+  const host = app.querySelector('.card') ?? document.body
+  host.append(overlay)
   const prevFocus = document.activeElement
   const closeBtn = overlay.querySelector('[data-close]')
   if (closeBtn) closeBtn.focus()
@@ -359,29 +430,37 @@ function renderScene() {
   const isQuestion = scene.kind === 'question'
   const title = isQuestion ? scene.title.replace(/^拷问 · /, '') : scene.title
   const openOptions = scene.options.filter((option) => !option.locked)
+  const lockedCount = scene.options.length - openOptions.length
+  const useDrawer = openOptions.length > 2
+  if (!useDrawer && activeSheet === 'choices') activeSheet = null
   const options = openOptions.map((option) => `
     <button class="choice" data-choice="${esc(option.id)}">
-      <span class="choice-text"><span class="desire">${esc(option.desireLabel)}</span><span class="choice-label">${esc(option.label)}</span><span class="flag">${option.canon ? '当年' : '如果'}</span></span>
+      <span class="choice-text"><span class="choice-label">${esc(option.label)}</span><span class="choice-tags"><span class="desire">${esc(option.desireLabel)}</span><span class="flag">${option.canon ? '当年' : '如果'}</span></span></span>
       <span class="arrow" aria-hidden="true">›</span>
     </button>`).join('')
 
+  const actionsHtml = useDrawer
+    ? `<div class="card-actions action-row ${isQuestion ? 'question-actions' : ''}">
+        <button class="primary drawer-trigger" data-open-drawer aria-expanded="${activeSheet === 'choices' ? 'true' : 'false'}">做出选择（${openOptions.length}）</button>
+        ${lockedCount > 0 ? `<button class="secondary locked-btn" data-locked title="当年没走的路">锁 ${lockedCount}</button>` : ''}
+      </div>`
+    : `<div class="card-actions ${isQuestion ? 'question-actions' : ''}">${options}${lockedCount > 0 ? `<button class="secondary locked-btn" data-locked>当年没走的路（${lockedCount}）</button>` : ''}</div>`
+
   app.innerHTML = shell(`
     <div class="card-grid">
+      ${topbar(`${isQuestion ? '拷问' : `第${pageNum(scene.chapter)}页`} <span class="progress">${scene.chapter + 1}/${scene.total}</span>`, scene.stats)}
       <header class="card-head">
-        <p class="act">${isQuestion ? '拷问' : `第${pageNum(scene.chapter)}页`} <span class="progress">${scene.chapter + 1}/${scene.total}</span></p>
         <h1>${esc(title)}</h1>
+        <div class="card-meta"><span>${scene.year}年</span><span>${scene.age}岁</span><span>${esc(state.tags.city)}</span>${scene.premise ? `<span class="premise-meta">如果：${esc(premiseText(scene.premise))}</span>` : ''}</div>
       </header>
-      ${seal()}
-      <div class="card-meta"><span>${scene.year}年</span><span>${scene.age}岁</span><span>${esc(state.tags.city)}</span>${scene.premise ? `<span class="premise-meta">如果：${esc(premiseText(scene.premise))}</span>` : ''}</div>
-      ${statsBar(scene.stats)}
       <div class="card-story">
         ${eraChips(scene.era)}
         <p class="narration ${isQuestion ? 'question-text' : ''}">${esc(scene.narration)}</p>
-        ${trace()}
         ${isQuestion ? '<p class="hint">没有标准答案。它只决定，十年后哪条路还在。</p>' : ''}
       </div>
-      ${footline(scene.chapter, scene.options)}
-    </div>`, isQuestion ? 'question-card' : '', `<div class="card-actions ${openOptions.length > 4 ? 'many' : ''} ${isQuestion ? 'question-actions' : ''}">${options}</div>`)
+      ${actionsHtml}
+    </div>
+    ${renderSheet(scene.stats, scene.chapter, title, options, openOptions.length)}`, isQuestion ? 'question-card' : '')
   bind()
 }
 
@@ -391,22 +470,21 @@ function renderScene() {
 
 function renderResult() {
   mode = 'play'
+  if (activeSheet === 'choices') activeSheet = null
   if (!result) return renderScene()
   const option = result.option
   const nextIsQuestion = scene && scene.finished === false && scene.kind === 'question'
   app.innerHTML = shell(`
     <div class="card-grid">
+      ${topbar(`第${pageNum(result.chapter)}页 · 结算`, state.stats)}
       <header class="card-head">
-        <p class="act">第${pageNum(result.chapter)}页 · ${esc(result.title)}</p>
         <h1>${esc(option.label)}</h1>
+        <div class="card-meta">
+          <span>${option.canon ? '当年' : '如果'}</span>
+          <span>欲望：${esc(DESIRE[option.desire] ?? option.desire)}</span>
+          ${result.mult > 1 ? `<span class="compound">复利 ×${result.mult.toFixed(2)}</span>` : ''}
+        </div>
       </header>
-      ${seal()}
-      <div class="card-meta">
-        <span>${option.canon ? '当年' : '如果'}</span>
-        <span>欲望：${esc(DESIRE[option.desire] ?? option.desire)}</span>
-        ${result.mult > 1 ? `<span class="compound">复利 ×${result.mult.toFixed(2)}</span>` : ''}
-      </div>
-      ${statsBar(state.stats)}
       <div class="card-story">
         ${result.after
           ? `<p class="narration">${esc(result.after)}</p><p class="after-note">${esc(option.note)}</p>`
@@ -415,10 +493,10 @@ function renderResult() {
         ${option.echo ? `<p class="echo"><span>多年以后</span>${esc(option.echo)}</p>` : ''}
         ${decisionNote ? `<p class="decision"><b>本机决策器</b>${esc(decisionNote)}</p>` : ''}
         ${scene && !scene.finished ? `<p class="hint">下一${nextIsQuestion ? '问' : '页'}：${esc(scene.title.replace(/^拷问 · /, ''))}</p>` : ''}
-        ${trace()}
       </div>
-      ${footline(result.chapter)}
-    </div>`, 'result-card', `<div class="card-actions"><button class="primary" data-continue>继续</button></div>`)
+      <div class="card-actions"><button class="primary" data-continue>继续</button></div>
+    </div>
+    ${renderSheet(state.stats, result.chapter)}`, 'result-card')
   bind()
 }
 
@@ -449,6 +527,7 @@ function suggestedCopies(ending) {
 function renderEnding() {
   mode = 'ending'
   auto = false
+  if (activeSheet === 'choices') activeSheet = null
   clearAuto()
   if (!ending) return
   lastLine = loadLine()
@@ -456,13 +535,11 @@ function renderEnding() {
   const fragments = open?.fragments ?? []
   app.innerHTML = shell(`
     <div class="card-grid">
+      ${topbar(ending.kind === 'special' ? '结局 · 另一种答案' : `结局 · ${esc(themeLabel(ending.theme))} × ${esc(costLabel(ending.cost))}`, state.stats)}
       <header class="card-head">
-        <p class="act">${ending.kind === 'special' ? '结局 · 另一种答案' : `结局 · ${esc(themeLabel(ending.theme))} × ${esc(costLabel(ending.cost))}`}</p>
         <h1>${esc(ending.title)}</h1>
+        <div class="card-meta"><span>${esc(ending.subtitle)}</span></div>
       </header>
-      ${seal()}
-      <div class="card-meta"><span>${esc(ending.subtitle)}</span></div>
-      ${statsBar(state.stats)}
       <div class="card-story">
         <p class="narration ending-text">${esc(ending.text)}</p>
         <p class="ending-comment">${esc(ending.comment)}</p>
@@ -485,12 +562,12 @@ function renderEnding() {
           </div>
         </div>
       </div>
-      ${footline((lifeData.pages ?? lifeData.chapters).length)}
-    </div>`, 'ending-card', `
-    <div class="card-actions ending-actions">
-      <button class="primary" data-start>再活一次</button>
-      <button class="secondary" data-gallery>图鉴</button>
-    </div>`)
+      <div class="card-actions ending-actions">
+        <button class="primary" data-start>再活一次</button>
+        <button class="secondary" data-gallery>图鉴</button>
+      </div>
+    </div>
+    ${renderSheet(state.stats, (lifeData.pages ?? lifeData.chapters).length)}`, 'ending-card')
   bind()
 }
 
@@ -682,17 +759,20 @@ function showGallery() {
         </div>
         <button class="close" data-close aria-label="关闭">×</button>
       </div>
-      ${groups.map(({ theme, rows }) => `
-        <p class="group-title">${esc(theme.label)}</p>
-        ${galleryRows(rows, seen, (item) => `${theme.label} · ${costLabel(item.cost)}`)}
-      `).join('')}
-      <p class="group-title">潦草人生</p>
-      ${galleryRows(rough, seen, () => '潦草')}
-      <p class="group-title">另一种答案</p>
-      ${galleryRows(special, seen, () => '特别')}
-      <p class="modal-foot">图鉴存在这台设备的 localStorage 里。换一台设备不会同步。</p>
+      <div class="modal-body">
+        ${groups.map(({ theme, rows }) => `
+          <p class="group-title">${esc(theme.label)}</p>
+          ${galleryRows(rows, seen, (item) => `${theme.label} · ${costLabel(item.cost)}`)}
+        `).join('')}
+        <p class="group-title">潦草人生</p>
+        ${galleryRows(rough, seen, () => '潦草')}
+        <p class="group-title">另一种答案</p>
+        ${galleryRows(special, seen, () => '特别')}
+        <p class="modal-foot">图鉴存在这台设备的 localStorage 里。换一台设备不会同步。</p>
+      </div>
     </div>`
-  document.body.append(overlay)
+  const host = app.querySelector('.card') ?? document.body
+  host.append(overlay)
   const prevFocus = document.activeElement
   const closeBtn = overlay.querySelector('[data-close]')
   if (closeBtn) closeBtn.focus()
@@ -732,14 +812,53 @@ function bind() {
   app.querySelectorAll('[data-locked]').forEach((node) => {
     node.addEventListener('click', () => showLocked(scene ? scene.options : []))
   })
+  clearSheetKey()
+  if (activeSheet && app.querySelector('.card-sheet')) {
+    sheetKeyHandler = (event) => {
+      if (event.key === 'Escape') {
+        activeSheet = null
+        clearSheetKey()
+        render()
+      }
+    }
+    document.addEventListener('keydown', sheetKeyHandler)
+  }
+  app.querySelectorAll('[data-sheet]').forEach((node) => {
+    node.addEventListener('click', () => {
+      const target = node.dataset.sheet
+      activeSheet = activeSheet === target ? null : target
+      render()
+      const closeBtn = app.querySelector('[data-close-sheet]')
+      if (closeBtn) closeBtn.focus()
+    })
+  })
+  app.querySelectorAll('[data-open-drawer]').forEach((node) => {
+    node.addEventListener('click', () => {
+      activeSheet = 'choices'
+      renderScene()
+      const closeBtn = app.querySelector('[data-close-sheet]')
+      if (closeBtn) closeBtn.focus()
+    })
+  })
+  app.querySelectorAll('[data-close-sheet]').forEach((node) => {
+    node.addEventListener('click', () => {
+      activeSheet = null
+      clearSheetKey()
+      render()
+    })
+  })
   app.querySelectorAll('[data-choice]').forEach((node) => {
     node.addEventListener('click', () => {
       stopAuto()
+      activeSheet = null
       chooseOption(node.dataset.choice)
     })
   })
   app.querySelectorAll('[data-continue]').forEach((node) => node.addEventListener('click', continueAfterResult))
-  app.querySelectorAll('[data-auto]').forEach((node) => node.addEventListener('click', toggleAuto))
+  app.querySelectorAll('[data-auto]').forEach((node) => node.addEventListener('click', () => {
+    activeSheet = null
+    toggleAuto()
+  }))
   app.querySelectorAll('[data-persona]').forEach((node) => {
     node.addEventListener('change', () => {
       persona = node.value
@@ -790,6 +909,8 @@ function render() {
 
 function cleanupLife() {
   stopAuto()
+  activeSheet = null
+  clearSheetKey()
   closeActiveOverlay()
 }
 

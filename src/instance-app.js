@@ -129,6 +129,21 @@ let simulating = false
 let simTimer = null
 let activeCategory = 'all'
 let searchQuery = ''
+let activeSheet = null
+let sheetKeyHandler = null
+let hubSearchOpen = false
+
+function clearSheetKey() {
+  if (sheetKeyHandler) {
+    document.removeEventListener('keydown', sheetKeyHandler)
+    sheetKeyHandler = null
+  }
+}
+
+function hasDangerStat(stats) {
+  if (!stats) return false
+  return (stats.regret ?? 0) >= 55 || (stats.health ?? 100) <= 40
+}
 
 function esc(value) {
   return String(value ?? '')
@@ -232,27 +247,70 @@ function statsBar(stats) {
     </div>`
 }
 
-function shell(inner, extra = '', dock = '') {
+function shell(inner, extra = '') {
   return `
     <main class="table">
-      <div class="card-stage">
-        <section class="card ${extra}">${inner}</section>
-        ${dock ? `<div class="choice-dock">${dock}</div>` : ''}
-      </div>
-      ${tools()}
-      <p class="note">方卡 · 人生之书 · ${instancesData.instances.length} 个副本 · 离线</p>
+      <section class="card ${extra}">${inner}</section>
     </main>`
 }
 
-function tools() {
-  if (mode === 'hub') return ''
+function topbar(actLabel, stats = null) {
+  const danger = hasDangerStat(stats)
   return `
-    <div class="tools">
-      <button data-simulate>${simulating ? '停止模拟' : '模拟体验'}</button>
-      <button data-life>回到《如果》</button>
-      <button data-hub>副本库</button>
-      <button data-restart>重开这个副本</button>
+    <div class="card-topbar">
+      <div class="topbar-left">
+        <button class="top-back" data-hub aria-label="返回副本库" title="副本库">‹</button>
+        <p class="act">${actLabel}</p>
+      </div>
+      <div class="topbar-tools">
+        ${simulating ? '<button class="top-pill active-tool" data-simulate>停模拟</button>' : ''}
+        <button class="top-pill ${danger ? 'has-warn' : ''}" data-sheet="status" aria-expanded="${activeSheet === 'status' ? 'true' : 'false'}">状态</button>
+        <button class="top-pill top-more" data-sheet="menu" aria-label="更多操作" aria-expanded="${activeSheet === 'menu' ? 'true' : 'false'}">⋯</button>
+      </div>
     </div>`
+}
+
+function renderSheet(stats, sceneTitle = '', optionsHtml = '', optionCount = 0) {
+  if (!activeSheet) return ''
+  if (activeSheet === 'choices' && optionCount > 0) {
+    return `
+      <div class="card-sheet choice-drawer" role="dialog" aria-modal="true" aria-label="选择列表">
+        <div class="sheet-head">
+          <p class="sheet-title">${esc(sceneTitle)} · ${optionCount} 选 1</p>
+          <button class="sheet-close" data-close-sheet>收起</button>
+        </div>
+        <div class="choice-drawer-grid ${optionCount <= 4 ? 'single-col' : ''}">${optionsHtml}</div>
+      </div>`
+  }
+  if (activeSheet === 'status' && stats) {
+    return `
+      <div class="card-sheet status-sheet" role="dialog" aria-modal="true" aria-label="当前状态">
+        <div class="sheet-head">
+          <p class="sheet-title">${esc(instance?.title ?? '副本')} · 状态</p>
+          <button class="sheet-close" data-close-sheet>返回</button>
+        </div>
+        <div class="sheet-body">
+          ${statsBar(stats)}
+          ${instance?.premise ? `<p class="instance-premise">${esc(instance.premise)}</p>` : ''}
+        </div>
+      </div>`
+  }
+  if (activeSheet === 'menu') {
+    return `
+      <div class="card-sheet menu-sheet" role="dialog" aria-modal="true" aria-label="卡片菜单">
+        <div class="sheet-head">
+          <p class="sheet-title">功能菜单</p>
+          <button class="sheet-close" data-close-sheet>返回</button>
+        </div>
+        <div class="sheet-body menu-list">
+          ${mode === 'play' ? `<button class="menu-btn ${simulating ? 'active-tool' : ''}" data-simulate>${simulating ? '停止自动模拟' : '开启自动模拟'}</button>` : ''}
+          <button class="menu-btn" data-life>进入长篇《如果》</button>
+          <button class="menu-btn" data-hub>返回副本库</button>
+          <button class="menu-btn danger-btn" data-restart>重开当前副本</button>
+        </div>
+      </div>`
+  }
+  return ''
 }
 
 function matchesSearch(haystack, query) {
@@ -356,30 +414,35 @@ function updateHubList() {
 function renderHub() {
   clearSim()
   simulating = false
+  activeSheet = null
+  clearSheetKey()
   mode = 'hub'
   const progress = loadProgress()
   const summary = progressSummary(progress)
   const pct = summary.totalEndings > 0
     ? Math.min(100, Math.round((summary.unlockedEndings / summary.totalEndings) * 100))
     : 0
+  const showSearch = hubSearchOpen || searchQuery.trim().length > 0
 
   app.innerHTML = `
     <main class="table">
       <section class="card back hub-card">
         <div class="hub-inner">
-          <div class="hub-top">
-            <p class="back-kicker">—— 如果</p>
-            <h1 class="back-title">人生之书</h1>
-            <p class="back-sub">小狮的一生、五十段别人的人生、还有三国十二幕。</p>
-          </div>
-          <div class="hub-progress" aria-label="短副本收集进度">
-            <div class="hub-progress-row">
-              <span>已解锁 <b>${summary.unlockedEndings}</b> / ${summary.totalEndings} 个短副本结局</span>
-              <span class="hub-progress-sub">已通 ${summary.clearedInstances}/${summary.totalInstances}</span>
+          <div class="hub-header">
+            <div class="hub-header-row">
+              <div class="hub-brand">
+                <h1 class="back-title">人生之书</h1>
+                <span class="hub-progress-inline" aria-label="短副本收集进度"><b>${summary.unlockedEndings}</b>/${summary.totalEndings}</span>
+              </div>
+              <div class="hub-head-actions">
+                <button class="hub-icon-btn ${showSearch ? 'active' : ''}" data-toggle-search aria-label="搜索副本" aria-expanded="${showSearch ? 'true' : 'false'}">搜</button>
+                <button class="hub-sim" data-simulate-random title="随机选一段人生自动推演">随机</button>
+              </div>
             </div>
             <div class="hub-progress-bar"><span style="width:${pct}%"></span></div>
           </div>
           <div class="hub-controls">
+            ${showSearch ? `
             <div class="hub-search-row">
               <div class="hub-search-wrap">
                 <input
@@ -393,8 +456,7 @@ function renderHub() {
                 >
                 <button class="hub-search-clear" data-clear-search aria-label="清空搜索" ${searchQuery.trim() ? '' : 'hidden'}>×</button>
               </div>
-              <button class="hub-sim" data-simulate-random title="随机选一段人生自动推演">随机模拟</button>
-            </div>
+            </div>` : ''}
             <div class="hub-tabs" role="tablist" aria-label="副本分类">
               ${CATEGORIES.map((cat) => `
                 <button
@@ -407,12 +469,8 @@ function renderHub() {
           <div class="hub-list" data-hub-list>
             ${renderHubListMarkup(progress)}
           </div>
-          <p class="hub-foot">
-            ${instancesData.instances.length + 2} 个可玩副本 · 进度保存在本机 · 剧情为本游戏原创
-          </p>
         </div>
       </section>
-      <p class="note">点开就是一段人生 · 离线</p>
     </main>`
   bind()
 }
@@ -441,45 +499,51 @@ function startInstance(id, sim = false) {
 function renderScene() {
   if (!scene || scene.finished) { finish(); return }
   mode = 'play'
-  const options = scene.options.filter((option) => !option.locked).map((option) => `
+  const openOptions = scene.options.filter((option) => !option.locked)
+  const useDrawer = openOptions.length > 2
+  if (!useDrawer && activeSheet === 'choices') activeSheet = null
+  const options = openOptions.map((option) => `
     <button class="choice" data-choice="${esc(option.id)}">
-      <span class="choice-text"><span class="desire">${esc(option.desireLabel)}</span>${esc(option.label)}</span>
+      <span class="choice-text"><span class="choice-label">${esc(option.label)}</span><span class="choice-tags"><span class="desire">${esc(option.desireLabel)}</span></span></span>
       <span class="arrow" aria-hidden="true">›</span>
     </button>`).join('')
 
+  const actionsHtml = useDrawer
+    ? `<div class="card-actions"><button class="primary drawer-trigger" data-open-drawer aria-expanded="${activeSheet === 'choices' ? 'true' : 'false'}">做出选择（${openOptions.length}）</button></div>`
+    : `<div class="card-actions">${options}</div>`
+
   app.innerHTML = shell(`
     <div class="card-grid">
+      ${topbar(`第${scene.chapter + 1}/${scene.total}页`, scene.stats)}
       <header class="card-head">
-        <p class="act">副本 · 第${scene.chapter + 1}/${scene.total}页</p>
         <h1>${esc(scene.title)}</h1>
+        <div class="card-meta"><span>${scene.year}年</span><span>${scene.age}岁</span><span>${esc(state.tags.city)}</span></div>
       </header>
-      <div class="card-seal" aria-hidden="true">副</div>
-      <div class="card-meta"><span>${scene.year}年</span><span>${scene.age}岁</span><span>${esc(state.tags.city)}</span></div>
-      ${statsBar(scene.stats)}
       <div class="card-story">
         ${scene.chapter === 0 ? `<p class="instance-premise">${esc(instance.premise)}</p>` : ''}
         <p class="narration">${esc(scene.narration)}</p>
       </div>
-    </div>`, '', `<div class="card-actions ${scene.options.length > 4 ? 'many' : ''}">${options}</div>`)
+      ${actionsHtml}
+    </div>
+    ${renderSheet(scene.stats, scene.title, options, openOptions.length)}`)
   bind()
 }
 
 function renderResult() {
   mode = 'play'
+  if (activeSheet === 'choices') activeSheet = null
   if (!result) return renderScene()
   const option = result.option
   app.innerHTML = shell(`
     <div class="card-grid">
+      ${topbar(`第${result.chapter + 1}/${instance.chapters.length}页 · 结算`, state.stats)}
       <header class="card-head">
-        <p class="act">副本 · 第${result.chapter + 1}/${instance.chapters.length}页</p>
         <h1>${esc(option.label)}</h1>
+        <div class="card-meta">
+          <span>欲望：${esc(option.desireLabel)}</span>
+          ${result.mult > 1 ? `<span class="compound">复利 ×${result.mult.toFixed(2)}</span>` : ''}
+        </div>
       </header>
-      <div class="card-seal" aria-hidden="true">副</div>
-      <div class="card-meta">
-        <span>欲望：${esc(option.desireLabel)}</span>
-        ${result.mult > 1 ? `<span class="compound">复利 ×${result.mult.toFixed(2)}</span>` : ''}
-      </div>
-      ${statsBar(state.stats)}
       <div class="card-story">
         <p class="narration">${esc(option.note)}</p>
         <div class="deltas">${Object.entries(result.effects ?? {}).filter(([, value]) => value !== 0).map(([key, value]) => {
@@ -487,7 +551,9 @@ function renderResult() {
           return `<span class="delta ${value > 0 ? 'up' : 'down'}">${label} ${value > 0 ? '+' : ''}${value}</span>`
         }).join('')}</div>
       </div>
-    </div>`, 'result-card', `<div class="card-actions"><button class="primary" data-continue>继续</button></div>`)
+      <div class="card-actions"><button class="primary" data-continue>继续</button></div>
+    </div>
+    ${renderSheet(state.stats)}`, 'result-card')
   bind()
 }
 
@@ -560,6 +626,7 @@ function nextCopies() {
 function renderEnding() {
   mode = 'ending'
   simulating = false
+  if (activeSheet === 'choices') activeSheet = null
   clearSim()
   if (!ending) return
   const progress = loadProgress()
@@ -570,16 +637,14 @@ function renderEnding() {
 
   app.innerHTML = shell(`
     <div class="card-grid">
+      ${topbar(`结局 · ${esc(instance.title)}`, state.stats)}
       <header class="card-head">
-        <p class="act">副本结局 · ${esc(instance.title)}</p>
         <h1>${esc(ending.title)}</h1>
+        <div class="card-meta">
+          <span>${esc(ending.subtitle)}</span>
+          <span class="${endingWasNew ? 'ending-new' : ''}">${endingWasNew ? '新解锁 · ' : ''}${seenCount}/${totalEndings}</span>
+        </div>
       </header>
-      <div class="card-seal" aria-hidden="true">副</div>
-      <div class="card-meta">
-        <span>${esc(ending.subtitle)}</span>
-        <span class="${endingWasNew ? 'ending-new' : ''}">${endingWasNew ? '新解锁 · ' : ''}本副本 ${seenCount}/${totalEndings}</span>
-      </div>
-      ${statsBar(state.stats)}
       <div class="card-story">
         <p class="narration ending-text">${esc(ending.text)}</p>
         <p class="ending-comment">${esc(ending.comment)}</p>
@@ -594,11 +659,12 @@ function renderEnding() {
           </div>
         </div>
       </div>
-    </div>`, 'ending-card', `
-    <div class="card-actions ending-actions">
-      <button class="primary" data-hub>再走一个副本</button>
-      <button class="secondary" data-restart>重开</button>
-    </div>`)
+      <div class="card-actions ending-actions">
+        <button class="primary" data-hub>再走一个副本</button>
+        <button class="secondary" data-restart>重开</button>
+      </div>
+    </div>
+    ${renderSheet(state.stats)}`, 'ending-card')
   bind()
 }
 
@@ -773,9 +839,59 @@ function bind() {
       if (listEl) listEl.scrollTop = 0
     })
   })
+  app.querySelectorAll('[data-toggle-search]').forEach((node) => {
+    node.addEventListener('click', () => {
+      hubSearchOpen = !hubSearchOpen
+      if (!hubSearchOpen) searchQuery = ''
+      renderHub()
+      if (hubSearchOpen) {
+        const input = app.querySelector('[data-hub-search]')
+        if (input) input.focus()
+      }
+    })
+  })
+
+  clearSheetKey()
+  if (activeSheet && app.querySelector('.card-sheet')) {
+    sheetKeyHandler = (event) => {
+      if (event.key === 'Escape') {
+        activeSheet = null
+        clearSheetKey()
+        render()
+      }
+    }
+    document.addEventListener('keydown', sheetKeyHandler)
+  }
+  app.querySelectorAll('[data-sheet]').forEach((node) => {
+    node.addEventListener('click', () => {
+      const target = node.dataset.sheet
+      activeSheet = activeSheet === target ? null : target
+      render()
+      const closeBtn = app.querySelector('[data-close-sheet]')
+      if (closeBtn) closeBtn.focus()
+    })
+  })
+  app.querySelectorAll('[data-open-drawer]').forEach((node) => {
+    node.addEventListener('click', () => {
+      activeSheet = 'choices'
+      renderScene()
+      const closeBtn = app.querySelector('[data-close-sheet]')
+      if (closeBtn) closeBtn.focus()
+    })
+  })
+  app.querySelectorAll('[data-close-sheet]').forEach((node) => {
+    node.addEventListener('click', () => {
+      activeSheet = null
+      clearSheetKey()
+      render()
+    })
+  })
 
   app.querySelectorAll('[data-choice]').forEach((node) => {
-    node.addEventListener('click', () => chooseOption(node.dataset.choice))
+    node.addEventListener('click', () => {
+      activeSheet = null
+      chooseOption(node.dataset.choice)
+    })
   })
   app.querySelectorAll('[data-continue]').forEach((node) => {
     node.addEventListener('click', () => {
@@ -784,8 +900,12 @@ function bind() {
     })
   })
   app.querySelectorAll('[data-hub]').forEach((node) => node.addEventListener('click', renderHub))
-  app.querySelectorAll('[data-restart]').forEach((node) => node.addEventListener('click', restart))
+  app.querySelectorAll('[data-restart]').forEach((node) => node.addEventListener('click', () => {
+    activeSheet = null
+    restart()
+  }))
   app.querySelectorAll('[data-simulate]').forEach((node) => node.addEventListener('click', () => {
+    activeSheet = null
     if (simulating) return stopSim(true)
     simulating = true
     if (result) result = null
@@ -811,6 +931,8 @@ function simulateRandom() {
 function cleanupInstance() {
   simulating = false
   clearSim()
+  activeSheet = null
+  clearSheetKey()
 }
 
 export { renderHub, render, openInstance, simulateRandom, cleanupInstance }
