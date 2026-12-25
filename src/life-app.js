@@ -298,9 +298,13 @@ function showLocked(options) {
         </div>`).join('')}
     </div>`
   document.body.append(overlay)
+  const prevFocus = document.activeElement
+  const closeBtn = overlay.querySelector('[data-close]')
+  if (closeBtn) closeBtn.focus()
   const close = () => {
     overlay.remove()
     document.removeEventListener('keydown', onKey)
+    if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus()
   }
   const onKey = (event) => { if (event.key === 'Escape') close() }
   overlay.addEventListener('click', (event) => { if (event.target === overlay) close() })
@@ -438,7 +442,7 @@ function renderEnding() {
         <div class="ending-copies">
           <p class="copy-title">换一段人生 · 根据这一世给你推的副本</p>
           <div class="copy-buttons">
-            ${suggestedCopies(ending).map((item) => `<button class="copy-chip" data-open-copy="${esc(item.id)}">${esc(item.title)}<span>${esc(item.subtitle)}</span></button>`).join('')}
+            ${suggestedCopies(ending).map((item) => `<button class="copy-chip" data-open-copy="${esc(item.id)}"><span class="copy-chip-main"><b>${esc(item.title)}</b><span>${esc(item.subtitle)}</span></span><em class="copy-chip-tag">换一世</em></button>`).join('')}
           </div>
         </div>
       </div>
@@ -649,9 +653,13 @@ function showGallery() {
       <p class="modal-foot">图鉴存在这台设备的 localStorage 里。换一台设备不会同步。</p>
     </div>`
   document.body.append(overlay)
+  const prevFocus = document.activeElement
+  const closeBtn = overlay.querySelector('[data-close]')
+  if (closeBtn) closeBtn.focus()
   const close = () => {
     overlay.remove()
     document.removeEventListener('keydown', onKey)
+    if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus()
   }
   const onKey = (event) => { if (event.key === 'Escape') close() }
   overlay.addEventListener('click', (event) => { if (event.target === overlay) close() })
@@ -705,6 +713,16 @@ function bind() {
   if (premise) {
     premise.addEventListener('keydown', (event) => {
       if (event.key === 'Enter') startRun(premise.value)
+    })
+  }
+  const lastlineInput = app.querySelector('[data-lastline]')
+  if (lastlineInput) {
+    lastlineInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        lastLine = lastlineInput.value.trim().slice(0, 40)
+        saveLine(lastLine)
+        renderEnding()
+      }
     })
   }
 }
