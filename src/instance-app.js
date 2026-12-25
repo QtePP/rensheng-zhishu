@@ -21,6 +21,7 @@ const app = document.getElementById('app')
 
 const PROGRESS_KEY = 'rensheng-copybook-progress-v1'
 const LIFE_SEEN_KEY = 'xiaoshi-life-seen-v2'
+const SANGUO_SEEN_KEY = 'sanguo-demo-endings-v1'
 
 const STATS = [
   ['money', '钱'],
@@ -190,6 +191,16 @@ function loadLifeSeenCount() {
   }
 }
 
+function loadSanguoSeenCount() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SANGUO_SEEN_KEY) ?? '[]')
+    if (!Array.isArray(raw)) return 0
+    return new Set(raw.filter((id) => typeof id === 'string' && id.length > 0)).size
+  } catch {
+    return 0
+  }
+}
+
 function progressSummary(progress) {
   let unlockedEndings = 0
   let clearedInstances = 0
@@ -221,12 +232,15 @@ function statsBar(stats) {
     </div>`
 }
 
-function shell(inner, extra = '') {
+function shell(inner, extra = '', dock = '') {
   return `
     <main class="table">
-      <section class="card ${extra}">${inner}</section>
+      <div class="card-stage">
+        <section class="card ${extra}">${inner}</section>
+        ${dock ? `<div class="choice-dock">${dock}</div>` : ''}
+      </div>
       ${tools()}
-      <p class="note">人生之书 · ${instancesData.instances.length} 个副本 · 离线</p>
+      <p class="note">方卡 · 人生之书 · ${instancesData.instances.length} 个副本 · 离线</p>
     </main>`
 }
 
@@ -253,6 +267,7 @@ function renderHubListMarkup(progress) {
   const q = searchQuery.trim()
   const lifeSeen = loadLifeSeenCount()
   const lifeTotal = Array.isArray(lifeData.endings) ? lifeData.endings.length : 70
+  const sanguoSeen = loadSanguoSeenCount()
   const blocks = []
 
   if (activeCategory === 'all' || activeCategory === 'feature') {
@@ -263,8 +278,12 @@ function renderHubListMarkup(progress) {
         ? (lifeSeen > 0
             ? `<em class="item-badge done">已解锁 ${lifeSeen}/${lifeTotal}</em>`
             : `<em class="item-badge">长篇</em>`)
-        : `<em class="item-badge">十二幕</em>`
-      const doneCls = feat.id === '__life__' && lifeSeen > 0 ? ' completed' : ''
+        : (sanguoSeen > 0
+            ? `<em class="item-badge done">已解锁 ${sanguoSeen}/8</em>`
+            : `<em class="item-badge">十二幕</em>`)
+      const doneCls = (feat.id === '__life__' && lifeSeen > 0) || (feat.id === '__sanguo__' && sanguoSeen > 0)
+        ? ' completed'
+        : ''
       blocks.push(`
         <button class="instance-item feature${doneCls}" ${feat.attr}>
           <div class="item-head">
@@ -441,8 +460,7 @@ function renderScene() {
         ${scene.chapter === 0 ? `<p class="instance-premise">${esc(instance.premise)}</p>` : ''}
         <p class="narration">${esc(scene.narration)}</p>
       </div>
-      <div class="card-actions ${scene.options.length > 4 ? 'many' : ''}">${options}</div>
-    </div>`)
+    </div>`, '', `<div class="card-actions ${scene.options.length > 4 ? 'many' : ''}">${options}</div>`)
   bind()
 }
 
@@ -469,8 +487,7 @@ function renderResult() {
           return `<span class="delta ${value > 0 ? 'up' : 'down'}">${label} ${value > 0 ? '+' : ''}${value}</span>`
         }).join('')}</div>
       </div>
-      <div class="card-actions"><button class="primary" data-continue>继续</button></div>
-    </div>`, 'result-card')
+    </div>`, 'result-card', `<div class="card-actions"><button class="primary" data-continue>继续</button></div>`)
   bind()
 }
 
@@ -577,11 +594,11 @@ function renderEnding() {
           </div>
         </div>
       </div>
-      <div class="card-actions ending-actions">
-        <button class="primary" data-hub>再走一个副本</button>
-        <button class="secondary" data-restart>重开</button>
-      </div>
-    </div>`, 'ending-card')
+    </div>`, 'ending-card', `
+    <div class="card-actions ending-actions">
+      <button class="primary" data-hub>再走一个副本</button>
+      <button class="secondary" data-restart>重开</button>
+    </div>`)
   bind()
 }
 
@@ -791,4 +808,9 @@ function simulateRandom() {
   startInstance(pick.id, true)
 }
 
-export { renderHub, render, openInstance, simulateRandom }
+function cleanupInstance() {
+  simulating = false
+  clearSim()
+}
+
+export { renderHub, render, openInstance, simulateRandom, cleanupInstance }

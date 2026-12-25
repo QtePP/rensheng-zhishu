@@ -2018,6 +2018,217 @@
     .instance-item small { font-size: 11px; }
   }
 
+  /* ================================================================
+     v5 · SQ-2 正方形叙事卡 + 底部操作托盘 & SQ-3 大厅方卡网格
+     ================================================================ */
+
+  .card-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: min(92vw, 420px);
+  }
+
+  .card:not(.hub-card) {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-height: 0;
+  }
+
+  .card:not(.hub-card) .card-grid {
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+    padding: 16px 17px 14px;
+    gap: 6px 10px;
+  }
+
+  .card.back:not(.hub-card) .back-inner {
+    padding: 20px 20px 16px;
+    justify-content: center;
+  }
+  .card.back:not(.hub-card) .back-seal {
+    width: 58px;
+    height: 58px;
+    font-size: 34px;
+  }
+  .card.back:not(.hub-card) .back-kicker {
+    margin: 12px 0 4px;
+  }
+  .card.back:not(.hub-card) .back-title {
+    font-size: 38px;
+  }
+  .card.back:not(.hub-card) .back-sub {
+    margin-top: 6px;
+    font-size: 11.5px;
+    line-height: 1.65;
+  }
+  .card.back:not(.hub-card) .back-memory {
+    margin-top: 6px;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+  .card.back:not(.hub-card) .premise-field {
+    margin-top: 10px;
+    max-width: 260px;
+  }
+  .card.back:not(.hub-card) .back-foot {
+    margin-top: 10px;
+  }
+
+  .choice-dock {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .choice-dock .card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .choice-dock .card-actions.many {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .choice-dock .choice {
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 1px solid rgba(217, 183, 126, 0.42);
+    border-radius: 9px;
+    background: rgba(247, 239, 224, 0.95);
+    color: var(--ink);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+  }
+  .choice-dock .choice:hover {
+    border-color: rgba(217, 183, 126, 0.82);
+    background: #fffdf8;
+  }
+  .choice-dock .card-actions.many .choice {
+    min-height: 34px;
+    padding: 5px 8px;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .choice-dock .choice-text {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    flex: 1;
+  }
+  .choice-dock .choice-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .choice-dock .ending-actions {
+    flex-direction: row;
+    gap: 8px;
+  }
+  .choice-dock .secondary {
+    border-color: rgba(217, 183, 126, 0.42);
+    background: rgba(247, 239, 224, 0.92);
+    color: var(--ink);
+  }
+  .choice-dock .secondary:hover {
+    border-color: rgba(217, 183, 126, 0.8);
+    background: #fffdf8;
+  }
+  .dock-back-actions {
+    max-width: none;
+    width: 100%;
+    margin-top: 0;
+    gap: 8px;
+  }
+  .dock-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 12px;
+  }
+  .dock-links .link-light {
+    padding: 5px 6px;
+    font-size: 11.5px;
+  }
+
+  /* ---------- SQ-3 大厅正方形方卡网格 ---------- */
+  .hub-card {
+    aspect-ratio: auto;
+    width: min(94vw, 520px);
+    height: min(86vh, 700px);
+    min-height: 0;
+  }
+  .hub-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: max-content;
+    gap: 8px;
+    align-content: start;
+    align-items: stretch;
+  }
+  .hub-list .hub-empty {
+    grid-column: 1 / -1;
+  }
+  .instance-item {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px 11px;
+    overflow: hidden;
+  }
+  .instance-item .item-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+  }
+  .instance-item .item-badge {
+    margin-left: 0;
+  }
+  .instance-item b {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .instance-item small {
+    margin-top: 4px;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .instance-item > span {
+    position: static;
+    transform: none;
+    align-self: flex-end;
+    margin-top: auto;
+    line-height: 1;
+  }
+
+  @media (max-width: 420px) {
+    .card:not(.hub-card) { min-height: 0; }
+    .card:not(.hub-card) .card-grid { padding: 14px 14px 12px; gap: 5px 8px; }
+    .choice-dock .choice { min-height: 36px; }
+    .choice-dock .card-actions.many .choice { min-height: 34px; font-size: 12.5px; }
+  }
+
+  @media (min-width: 900px) {
+    .card-stage { width: min(86vw, 460px); }
+    .card:not(.hub-card) { width: 100%; }
+    .hub-card { width: min(90vw, 640px); height: min(86vh, 720px); }
+    .hub-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  }
+
 </style>
 </head>
 <body>

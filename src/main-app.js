@@ -7,10 +7,10 @@
  * 两个模式共用同一套引擎/卡面；切换只换渲染函数，不刷新页面。
  */
 
-import { renderStart, resumeLife } from './life-app.js'
-import { mountSanguo } from './card.js'
+import { renderStart, resumeLife, cleanupLife } from './life-app.js'
+import { mountSanguo, unmountSanguo } from './card.js'
 import cardTemplate from './templates/card.template.html'
-import { renderHub, openInstance, simulateRandom } from './instance-app.js'
+import { renderHub, openInstance, simulateRandom, cleanupInstance } from './instance-app.js'
 
 const sanguoStyles = (() => {
   const matched = cardTemplate.match(/<style>([\s\S]*?)<\/style>/i)
@@ -22,19 +22,41 @@ const sanguoStyles = (() => {
 })()
 
 let sanguoHost = null
+let activeRoute = null
 
 function closeSanguo() {
+  unmountSanguo()
   if (sanguoHost !== null) {
     sanguoHost.remove()
     sanguoHost = null
+  }
+  if (document.body.style.overflow === 'hidden') {
+    document.body.style.overflow = ''
   }
   const life = document.getElementById('app')
   if (life) life.style.display = ''
 }
 
-function openSanguo() {
-  if (location.hash !== '#sanguo') history.replaceState(null, '', '#sanguo')
+function cleanupAll() {
+  cleanupLife()
+  cleanupInstance()
   closeSanguo()
+}
+
+function syncHash(hash, push = true) {
+  if (location.hash === hash) return
+  try {
+    if (push) history.pushState({ route: hash }, '', hash)
+    else history.replaceState({ route: hash }, '', hash)
+  } catch {
+    location.hash = hash
+  }
+}
+
+function openSanguo(push = true) {
+  cleanupAll()
+  activeRoute = 'sanguo'
+  syncHash('#sanguo', push)
   const life = document.getElementById('app')
   if (life) life.style.display = 'none'
   const host = document.createElement('div')
@@ -52,37 +74,68 @@ function openSanguo() {
   mountSanguo(root)
 }
 
-const wantsCopybook = () => location.hash.replace('#', '') === 'copybook'
-const wantsLife = () => location.hash.replace('#', '') === 'life'
-const wantsSanguo = () => location.hash.replace('#', '') === 'sanguo'
+const routeOfHash = () => {
+  const raw = location.hash.replace('#', '')
+  if (raw === 'sanguo') return 'sanguo'
+  if (raw === 'life') return 'life'
+  return 'copybook'
+}
 
-function openCopybook() {
-  closeSanguo()
-  if (location.hash !== '#copybook') history.replaceState(null, '', '#copybook')
+function openCopybook(push = true) {
+  cleanupAll()
+  activeRoute = 'copybook'
+  if (location.hash !== '' && location.hash !== '#copybook') {
+    syncHash('#copybook', push)
+  }
   renderHub()
 }
 
-function openLife() {
-  closeSanguo()
-  if (location.hash !== '#life') history.replaceState(null, '', '#life')
+function openLife(push = true) {
+  cleanupAll()
+  activeRoute = 'life'
+  syncHash('#life', push)
   resumeLife()
 }
 
-window.__openCopybook = openCopybook
-window.__openSanguo = openSanguo
-window.__simulateRandom = simulateRandom
-window.__openCopybookWith = (id) => {
-  if (location.hash !== '#copybook') history.replaceState(null, '', '#copybook')
+function openCopybookWith(id, push = true) {
+  cleanupAll()
+  activeRoute = 'copybook'
+  syncHash('#copybook', push)
   openInstance(id)
 }
-window.__openLife = openLife
 
-window.addEventListener('hashchange', () => {
-  if (wantsSanguo()) openSanguo()
-  else if (wantsLife()) { closeSanguo(); resumeLife() }
-  else { closeSanguo(); renderHub() }
-})
+function openRandomSim(push = true) {
+  cleanupAll()
+  activeRoute = 'copybook'
+  syncHash('#copybook', push)
+  simulateRandom()
+}
 
-if (wantsSanguo()) openSanguo()
-else if (wantsLife()) resumeLife()
-else renderHub()
+window.__openCopybook = () => openCopybook(true)
+window.__openSanguo = () => openSanguo(true)
+window.__simulateRandom = () => openRandomSim(true)
+window.__openCopybookWith = (id) => openCopybookWith(id, true)
+window.__openLife = () => openLife(true)
+
+function handleLocationChange() {
+  const next = routeOfHash()
+  if (next === activeRoute) return
+  if (next === 'sanguo') openSanguo(false)
+  else if (next === 'life') openLife(false)
+  else {
+    cleanupAll()
+    activeRoute = 'copybook'
+    renderHub()
+  }
+}
+
+window.addEventListener('popstate', handleLocationChange)
+window.addEventListener('hashchange', handleLocationChange)
+
+const initial = routeOfHash()
+if (initial === 'sanguo') openSanguo(false)
+else if (initial === 'life') openLife(false)
+else {
+  activeRoute = 'copybook'
+  renderHub()
+}

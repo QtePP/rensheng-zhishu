@@ -36,6 +36,7 @@ let autoTimer = null
 let persona = 'ren'
 let newEnding = false
 let unlocked = loadUnlocked()
+let activeOverlayClose = null
 
 /* ------------------------------------------------------------------ */
 /* 工具                                                                */
@@ -63,11 +64,26 @@ function saveUnlocked() {
   try { localStorage.setItem(GALLERY_KEY, JSON.stringify([...unlocked])) } catch { /* ignore */ }
 }
 
+function isValidSavedRun(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return false
+  if (!raw.player || typeof raw.player !== 'object' || Array.isArray(raw.player)) return false
+  if (!raw.clock || typeof raw.clock !== 'object' || Array.isArray(raw.clock)) return false
+  if (typeof raw.act !== 'string' || raw.act === 'end' || !game.acts.has(raw.act)) return false
+  const view = game.view(raw)
+  if (!view || view.finished === true) return false
+  return true
+}
+
 function loadRun() {
   try {
-    const raw = JSON.parse(localStorage.getItem(SAVE_KEY) ?? 'null')
-    if (raw && raw.player && raw.clock && typeof raw.act === 'string') return raw
-  } catch { /* ignore */ }
+    const rawStr = localStorage.getItem(SAVE_KEY)
+    if (rawStr === null) return null
+    const raw = JSON.parse(rawStr)
+    if (isValidSavedRun(raw)) return raw
+    clearRun()
+  } catch {
+    clearRun()
+  }
   return null
 }
 
@@ -134,6 +150,7 @@ function metaScene(scene) {
 
 function toolsBar() {
   if (mode === 'start' || ending) return ''
+  const hasHub = typeof window.__openCopybook === 'function'
   return `
     <div class="tools">
       <button data-auto>${auto ? '停止推演' : '本机推演'}</button>
@@ -143,19 +160,22 @@ function toolsBar() {
         </select>
       </label>
       <button data-gallery>图鉴 ${unlocked.size}/${ENDINGS.length}</button>
-      <button data-copybook>副本库</button>
+      ${hasHub ? '<button data-copybook>副本库</button>' : ''}
       <button data-restart>重开</button>
     </div>`
 }
 
-function shell(inner, extra = '') {
+function shell(inner, extra = '', dock = '') {
   return `
     <main class="table">
-      <section class="card ${extra}">
-        ${inner}
-      </section>
+      <div class="card-stage">
+        <section class="card ${extra}">
+          ${inner}
+        </section>
+        ${dock ? `<div class="choice-dock">${dock}</div>` : ''}
+      </div>
       ${toolsBar()}
-      <p class="note">4:6 单卡 · 38 个场景 · 8 个结局 · 离线</p>
+      <p class="note">方卡 · 38 个场景 · 8 个结局 · 离线</p>
     </main>`
 }
 
@@ -168,6 +188,7 @@ function renderStart() {
   auto = false
   clearAuto()
   const saved = loadRun()
+  const hasHub = typeof window.__openCopybook === 'function'
   app.innerHTML = shell(`
     <div class="back-inner">
       <div class="back-seal" aria-hidden="true">漢</div>
@@ -178,6 +199,7 @@ function renderStart() {
         <button class="gold" data-start>${saved ? '开始新的一生' : '开始这一生'}</button>
         ${saved ? '<button class="ghost-light" data-resume>继续上局</button>' : ''}
         <button class="link-light" data-gallery>结局图鉴 ${unlocked.size}/${ENDINGS.length}</button>
+        ${hasHub ? '<button class="link-light" data-copybook>返回副本库</button>' : ''}
       </div>
       <p class="back-foot">离线 · 无网络请求</p>
     </div>`, 'back')
@@ -215,8 +237,7 @@ function renderScene() {
         ${skip}
         <p class="narration">${esc(scene.narration)}</p>
       </div>
-      <div class="card-actions">${actions}</div>
-    </div>`)
+    </div>`, '', `<div class="card-actions">${actions}</div>`)
   bind()
 }
 
@@ -254,14 +275,9 @@ function renderResult() {
         ${result.historical ? `<details class="history"><summary>史载</summary><p>${esc(result.historical)}</p></details>` : ''}
         ${skipped ? `<p class="timeskip">时光流转：${yearsOf(skipped.turns)}过去。</p>` : ''}
       </div>
-      <div class="card-actions"><button class="primary" data-continue>继续</button></div>
-    </div>`)
+    </div>`, 'result-card', `<div class="card-actions"><button class="primary" data-continue>继续</button></div>`)
   bind()
 }
-
-/* ------------------------------------------------------------------ */
-/* 终章                                                                */
-/* ------------------------------------------------------------------ */
 
 /* ------------------------------------------------------------------ */
 /* 结局                                                                */
@@ -272,6 +288,7 @@ function renderEnding() {
   auto = false
   clearAuto()
   const stats = game.stats(state)
+  const hasHub = typeof window.__openCopybook === 'function'
   app.innerHTML = shell(`
     <div class="card-grid">
       <header class="card-head">
@@ -287,11 +304,12 @@ function renderEnding() {
         <p class="ending-run">选择 ${state.counters?.choicesMade ?? 0} · 偏离 ${state.counters?.deviations ?? 0}</p>
         ${unlocked.size === ENDINGS.length ? '<p class="all-done">全结局达成。</p>' : ''}
       </div>
+    </div>`, 'ending-card', `
       <div class="card-actions ending-actions">
         <button class="primary" data-start>再活一次</button>
         <button class="secondary" data-gallery>结局图鉴</button>
-      </div>
-    </div>`, 'ending-card')
+        ${hasHub ? '<button class="secondary" data-copybook>副本库</button>' : ''}
+      </div>`)
   bind()
 }
 
@@ -461,11 +479,21 @@ function toggleAuto() {
 /* 图鉴                                                                */
 /* ------------------------------------------------------------------ */
 
+function closeActiveOverlay() {
+  if (typeof activeOverlayClose === 'function') {
+    const fn = activeOverlayClose
+    activeOverlayClose = null
+    fn()
+  }
+}
+
 function openGallery() {
   if (auto) {
     stopAuto()
     render()
   }
+  closeActiveOverlay()
+  if (!app) return
   const scope = app.getRootNode()
   const existing = scope.querySelector('.overlay')
   if (existing) existing.remove()
@@ -501,20 +529,21 @@ function openGallery() {
       <p class="modal-foot">结局解锁会留在这台设备上（localStorage），与页面版共用。</p>
     </div>`
   scope.appendChild(overlay)
+  const onKey = (event) => {
+    if (event.key === 'Escape') close()
+  }
   const close = () => {
+    document.removeEventListener('keydown', onKey)
     overlay.remove()
     document.body.style.overflow = previousOverflow
+    if (activeOverlayClose === close) activeOverlayClose = null
   }
+  activeOverlayClose = close
   overlay.addEventListener('click', (event) => {
     if (event.target === overlay) close()
   })
   overlay.querySelector('[data-close]').addEventListener('click', close)
-  document.addEventListener('keydown', function onKey(event) {
-    if (event.key === 'Escape') {
-      close()
-      document.removeEventListener('keydown', onKey)
-    }
-  })
+  document.addEventListener('keydown', onKey)
 }
 
 /* ------------------------------------------------------------------ */
@@ -559,7 +588,14 @@ function render() {
   if (auto && mode === 'play' && !ending) scheduleAuto()
 }
 
+export function unmountSanguo() {
+  stopAuto()
+  closeActiveOverlay()
+  app = null
+}
+
 export function mountSanguo(root) {
   app = root
+  unlocked = loadUnlocked()
   render()
 }

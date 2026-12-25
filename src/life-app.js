@@ -59,6 +59,7 @@ let autoTimer = null
 let persona = 'money'
 let decisionNote = ''
 let lastLine = ''
+let activeOverlayClose = null
 
 /* ------------------------------------------------------------------ */
 /* 工具                                                                */
@@ -76,11 +77,29 @@ function esc(value) {
 const PAGE_NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十']
 const pageNum = (index) => PAGE_NUM[index] ?? String(index + 1)
 
+function isValidSavedRun(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return false
+  if (raw.schema !== 2 || raw.finished === true) return false
+  if (!Number.isInteger(raw.chapter) || raw.chapter < 0 || raw.chapter >= lifeData.chapters.length) return false
+  if (!raw.stats || typeof raw.stats !== 'object' || Array.isArray(raw.stats)) return false
+  for (const [key] of STATS) {
+    const val = raw.stats[key]
+    if (typeof val !== 'number' || !Number.isFinite(val)) return false
+  }
+  if (!raw.tags || typeof raw.tags !== 'object' || Array.isArray(raw.tags)) return false
+  return true
+}
+
 function loadRun() {
   try {
-    const raw = JSON.parse(localStorage.getItem(SAVE_KEY) ?? 'null')
-    if (raw && raw.schema === 2 && raw.stats && Number.isFinite(raw.chapter)) return raw
-  } catch { /* ignore */ }
+    const rawStr = localStorage.getItem(SAVE_KEY)
+    if (rawStr === null) return null
+    const raw = JSON.parse(rawStr)
+    if (isValidSavedRun(raw)) return raw
+    clearRun()
+  } catch {
+    clearRun()
+  }
   return null
 }
 
@@ -135,12 +154,15 @@ function top() {
 /* 卡面零件                                                            */
 /* ------------------------------------------------------------------ */
 
-function shell(inner, extra = '') {
+function shell(inner, extra = '', dock = '') {
   return `
     <main class="table">
-      <section class="card ${extra}">${inner}</section>
+      <div class="card-stage">
+        <section class="card ${extra}">${inner}</section>
+        ${dock ? `<div class="choice-dock">${dock}</div>` : ''}
+      </div>
       ${tools()}
-      <p class="note">竖版单卡 · 1985—2026 · 七十种答案 · 离线</p>
+      <p class="note">方卡 · 1985—2026 · 七十种答案 · 离线</p>
     </main>`
 }
 
@@ -218,6 +240,7 @@ function tools() {
         </select>
       </label>` : ''}
       <button data-gallery>图鉴</button>
+      <button data-copybook>副本库</button>
       <button data-restart>重开</button>
     </div>`
 }
@@ -230,6 +253,7 @@ function renderStart() {
   mode = 'start'
   auto = false
   clearAuto()
+  closeActiveOverlay()
   const saved = loadRun()
   const seen = seenSet()
   const premise = loadPremise()
@@ -244,15 +268,17 @@ function renderStart() {
         <span>如果当年……</span>
         <input data-premise maxlength="30" placeholder="可留空，写一句你的如果" value="${esc(premise)}">
       </label>
-      <div class="back-actions">
-        <button class="gold" data-start>${saved ? '翻开新的一生' : '翻开第一页'}</button>
-        ${saved ? '<button class="ghost-light" data-resume>继续上局</button>' : ''}
+      <p class="back-foot">离线 · 无网络请求</p>
+    </div>`, 'back', `
+    <div class="back-actions dock-back-actions">
+      <button class="gold" data-start>${saved ? '翻开新的一生' : '翻开第一页'}</button>
+      ${saved ? '<button class="ghost-light" data-resume>继续上局</button>' : ''}
+      <div class="dock-links">
         <button class="link-light" data-gallery>结局图鉴 ${seen.size} / ${lifeData.endings.length}</button>
         <button class="link-light" data-copybook>人生副本 · ${instancesData.instances.length + 2} 个</button>
         <button class="link-light" data-random-sim>模拟体验一段人生</button>
       </div>
-      <p class="back-foot">离线 · 无网络请求</p>
-    </div>`, 'back')
+    </div>`)
   bind()
 }
 
@@ -275,8 +301,18 @@ function lockedPaths(options) {
   return `<button class="locked-link" data-locked><b>锁</b>${locked.length}</button>`
 }
 
+function closeActiveOverlay() {
+  if (typeof activeOverlayClose === 'function') {
+    const fn = activeOverlayClose
+    activeOverlayClose = null
+    fn()
+  }
+  document.querySelectorAll('.overlay').forEach((node) => node.remove())
+}
+
 function showLocked(options) {
   stopAuto()
+  closeActiveOverlay()
   const locked = options.filter((option) => option.locked)
   if (locked.length === 0) return
   const overlay = document.createElement('div')
@@ -301,12 +337,17 @@ function showLocked(options) {
   const prevFocus = document.activeElement
   const closeBtn = overlay.querySelector('[data-close]')
   if (closeBtn) closeBtn.focus()
+  let closed = false
   const close = () => {
+    if (closed) return
+    closed = true
+    if (activeOverlayClose === close) activeOverlayClose = null
     overlay.remove()
     document.removeEventListener('keydown', onKey)
-    if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus()
+    if (prevFocus && prevFocus.isConnected && typeof prevFocus.focus === 'function') prevFocus.focus()
   }
   const onKey = (event) => { if (event.key === 'Escape') close() }
+  activeOverlayClose = close
   overlay.addEventListener('click', (event) => { if (event.target === overlay) close() })
   overlay.querySelector('[data-close]').addEventListener('click', close)
   document.addEventListener('keydown', onKey)
@@ -320,7 +361,7 @@ function renderScene() {
   const openOptions = scene.options.filter((option) => !option.locked)
   const options = openOptions.map((option) => `
     <button class="choice" data-choice="${esc(option.id)}">
-      <span class="choice-text"><span class="desire">${esc(option.desireLabel)}</span>${esc(option.label)}<span class="flag">${option.canon ? '当年' : '如果'}</span></span>
+      <span class="choice-text"><span class="desire">${esc(option.desireLabel)}</span><span class="choice-label">${esc(option.label)}</span><span class="flag">${option.canon ? '当年' : '如果'}</span></span>
       <span class="arrow" aria-hidden="true">›</span>
     </button>`).join('')
 
@@ -340,8 +381,7 @@ function renderScene() {
         ${isQuestion ? '<p class="hint">没有标准答案。它只决定，十年后哪条路还在。</p>' : ''}
       </div>
       ${footline(scene.chapter, scene.options)}
-      <div class="card-actions ${openOptions.length > 4 ? 'many' : ''} ${isQuestion ? 'question-actions' : ''}">${options}</div>
-    </div>`, isQuestion ? 'question-card' : '')
+    </div>`, isQuestion ? 'question-card' : '', `<div class="card-actions ${openOptions.length > 4 ? 'many' : ''} ${isQuestion ? 'question-actions' : ''}">${options}</div>`)
   bind()
 }
 
@@ -378,8 +418,7 @@ function renderResult() {
         ${trace()}
       </div>
       ${footline(result.chapter)}
-      <div class="card-actions"><button class="primary" data-continue>继续</button></div>
-    </div>`, 'result-card')
+    </div>`, 'result-card', `<div class="card-actions"><button class="primary" data-continue>继续</button></div>`)
   bind()
 }
 
@@ -447,11 +486,11 @@ function renderEnding() {
         </div>
       </div>
       ${footline((lifeData.pages ?? lifeData.chapters).length)}
-      <div class="card-actions ending-actions">
-        <button class="primary" data-start>再活一次</button>
-        <button class="secondary" data-gallery>图鉴</button>
-      </div>
-    </div>`, 'ending-card')
+    </div>`, 'ending-card', `
+    <div class="card-actions ending-actions">
+      <button class="primary" data-start>再活一次</button>
+      <button class="secondary" data-gallery>图鉴</button>
+    </div>`)
   bind()
 }
 
@@ -619,6 +658,7 @@ function galleryRows(items, seen, labelOf) {
 
 function showGallery() {
   stopAuto()
+  closeActiveOverlay()
   const seen = seenSet()
   const costIndex = new Map(lifeData.costs.map((cost, index) => [cost.id, index]))
   const matrix = lifeData.endings.filter((item) => item.kind !== 'special')
@@ -656,12 +696,17 @@ function showGallery() {
   const prevFocus = document.activeElement
   const closeBtn = overlay.querySelector('[data-close]')
   if (closeBtn) closeBtn.focus()
+  let closed = false
   const close = () => {
+    if (closed) return
+    closed = true
+    if (activeOverlayClose === close) activeOverlayClose = null
     overlay.remove()
     document.removeEventListener('keydown', onKey)
-    if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus()
+    if (prevFocus && prevFocus.isConnected && typeof prevFocus.focus === 'function') prevFocus.focus()
   }
   const onKey = (event) => { if (event.key === 'Escape') close() }
+  activeOverlayClose = close
   overlay.addEventListener('click', (event) => { if (event.target === overlay) close() })
   overlay.querySelector('[data-close]').addEventListener('click', close)
   document.addEventListener('keydown', onKey)
@@ -743,9 +788,14 @@ function render() {
   if (auto && mode === 'play' && !ending) scheduleAuto()
 }
 
+function cleanupLife() {
+  stopAuto()
+  closeActiveOverlay()
+}
+
 function resumeLife() {
   if (state) render()
   else renderStart()
 }
 
-export { renderStart, render, resumeLife }
+export { renderStart, render, resumeLife, cleanupLife }
