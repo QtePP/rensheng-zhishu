@@ -1,5 +1,5 @@
 /**
- * 如果（小狮日记 · 人生之书）—— 4:6 单卡 demo。
+ * 如果（小狮日记 · 人生之书）—— 4×4 正方形单卡（桌面 FormKit 形态）。
  *
  * 1985 年出生在广东东莞。2003 年高考，2026 年四十一岁。
  * 六次选择 + 三次拷问；前一步决定后一步哪条路存在。
@@ -816,6 +816,7 @@ function bind() {
   if (activeSheet && app.querySelector('.card-sheet')) {
     sheetKeyHandler = (event) => {
       if (event.key === 'Escape') {
+        if (activeOverlayClose) return
         activeSheet = null
         clearSheetKey()
         render()

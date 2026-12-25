@@ -1,9 +1,8 @@
 /**
- * 三国人生 · 卡片版（4:6 单卡）。
+ * 三国人生 · 卡片版（4×4 正方形单卡，桌面 FormKit 形态）。
  *
  * 和页面版共用 game.js / endings.js / policy.js；差别只在这一个文件：
- * 它把当前场景、数值和选项装进一张 4 列 × 6 行的竖版卡，卡片之外只留
- * 「本机推演 / 倾向 / 图鉴 / 重开」。
+ * 它把当前场景、数值、选项、状态/菜单面板与图鉴全部收进一张 1:1 正方形单卡内。
  */
 
 import actsDocument from './data/acts.json'
@@ -652,6 +651,7 @@ function bind() {
   if (activeSheet && app.querySelector('.card-sheet')) {
     sheetKeyHandler = (event) => {
       if (event.key === 'Escape') {
+        if (activeOverlayClose) return
         activeSheet = null
         clearSheetKey()
         render()

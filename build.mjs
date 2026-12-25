@@ -6,7 +6,7 @@
  * 产物：
  *   index.html          统一入口（副本库）
  *   demo/life.html      同一份构建（旧链接兼容）
- *   demo/card.html      三国 · 4:6 单卡
+ *   demo/card.html      三国 · 4×4 正方形单卡
  *   demo/sanguo.html    三国 · 长页版
  *   demo/instances.html 跳转页 → life.html#copybook
  */
